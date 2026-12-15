@@ -1,0 +1,1955 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What do local image lattices reveal beyond the determinant?},pdfauthor={Robin Gounder and Samuel Schmidt},pdfkeywords={adaptive observations, total variation, random integer matrices, Hecke operators, multiplication table problem}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\e}{\mathrm e}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\law}{\mathcal L}
+\newcommand{\dto}{d_{\mathrm{TV}}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{\vspace{-34pt}What do local image lattices reveal\\beyond the determinant?\vspace{-5pt}}
+\author{\rule{0pt}{14pt}Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[3pt]
+{\small\textsuperscript{2}Cornell University}\\[3pt]
+{\small Correspondence: \href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{15 December 2026\vspace{-7pt}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\bfseries\boldmath
+We compare a random integer matrix with independent Haar
+matrices at the primes. An observer can ask questions about the
+determinant valuations and inspect the embedded local column
+lattices. We determine the largest possible improvement in
+total variation distance from retaining the lattices, allowing
+later questions to depend on earlier answers. Put $W=Y^n$ for scale $Y$ and fixed matrix size $n\ge2$,
+and $t=\log\log W$. With the multiplication table exponent
+$\delta$, the sharp order in a smooth determinant shell is
+$(\log W)^{-\delta}t^{-3/2}$. Sampling from a cube or a Gaussian
+introduces a further factor $t^\delta$ or $(\log t)^\delta$,
+respectively. For a predetermined list of primes with only their
+valuations reported the sharp order is $1/\log W$ in all three
+models. A single extra bit changes this order for two of them.
+We also obtain sharp bounds for conditional mutual information
+and a Gaussian leading constant given by the logarithmic mean
+of the least squared basis norm on unimodular lattices.
+\end{abstract}
+{\raggedright\noindent\textbf{Keywords}\quad Random integer matrices,
+total variation, adaptive observations, Hecke operators, multiplication
+table problem.\par}
+
+\section{The statistical question}
+
+The determinant of a nonsingular integer matrix gives the index of
+its column lattice. Even given a prime index $p$, there are
+$1+p+\cdots+p^{n-1}$ possible lattices in dimension $n$. We ask how
+much this extra information can help in distinguishing two laws.
+The first comes from an integer matrix in a growing region. The
+second is the independent local model. We allow partial information
+about the determinant. If the entire infinite vector of valuations
+is given, the two laws are already mutually singular.
+
+Throughout, $n\ge2$ is fixed, $Y\to\infty$ and $W=Y^n$. In the
+integer law $P$ let $A$ be a nonsingular $n$ by $n$ integer matrix.
+Write
+\[
+ V=(v_p)_p,\qquad v_p=\ord_p|\det A|,\qquad
+ H_p=A\Z_p^n\subseteq\Z_p^n.
+\]
+We call $H_p$ the mark. Its index is $p^{v_p}$. In the law $Q$,
+at each prime use an independent matrix with independent normalized
+Haar entries in $\Z_p$ to define $v_p,H_p$. The matrices are almost
+surely nonsingular over $\Q_p$.
+
+\subsection{Observations and loss}\label{model}
+
+A protocol may make the following requests, choosing each request
+and whether to stop deterministically from the preceding full history.
+\begin{itemize}
+\item Ask a scalar question about $V$. This specifies a countably
+valued function of $V$ or, more generally, a probability kernel
+depending only on $V$. A randomized answer uses fresh private
+randomness.
+\item Request $H_p$ after $v_p$ is known from the scalar information.
+Repeated requests return the same mark.
+\end{itemize}
+The same rules are used under both laws. We take countable trees
+that terminate almost surely. All questions may be taken to involve
+only finitely many primes for the matching lower bounds. The upper
+bounds allow measurable questions on the whole valuation vector.
+
+The full record $F$ contains the questions and answers. The reduced
+record $S$ deletes only the mark answers. In particular it retains
+the ordered list of requests, including the actual scalar functions
+or kernels used and the decision to stop. It determines the
+valuations at all marked primes. This is a question about erasing
+part of a recorded experiment. Replaying a strategy that never
+received marks is a different problem.
+
+For probability laws write $\dto(\mu,\nu)=\sup_E|\mu(E)-\nu(E)|$.
+For a protocol $\pi$ set
+\begin{align}
+ G_\pi&=\dto(P_F,Q_F)-\dto(P_S,Q_S),\label{gain}\\
+ D_\pi&=\inf_K\max\{\dto(P_SK,P_F),\,\dto(Q_SK,Q_F)\}.
+ \label{def}
+\end{align}
+Here $K$ is a randomized rule filling in the missing answers while
+preserving $S$. The same rule is used under $P$ and $Q$, and it may
+depend on the pair of laws and the protocol. Thus every decision
+using the full record and loss in $[0,1]$ can be simulated from the
+reduced record with an increase of risk at most $D_\pi$ under either
+law, up to arbitrary slack. In particular $0\le G_\pi\le2D_\pi$ by
+contraction and the triangle inequality. These quantities concern
+the binary comparison. They need not control reconstruction under
+an unknown third law.
+
+\subsection{Sharp orders}
+
+Set
+\[
+ L=\log W,\quad t=\log L,\quad
+ \delta=1-\frac{1+\log\log 2}{\log 2},\qquad
+ B(W)=L^{-\delta}t^{-3/2}.
+\]
+All asymptotic statements are for sufficiently large $W$. Write
+$G=\SL_n(\R)$, $\Gamma=\SL_n(\Z)$, $\cX=G/\Gamma$, with Haar
+measure $dg$ giving $\Gamma$ covolume one.
+
+First choose a positive integer $k\in[aW,bW]$, for fixed
+$0<a<b$, by any law. Given $k$, draw $A$ on $\det A=k$ with
+weights
+\begin{equation}\label{shape}
+ \phi_k(k^{-1/n}A),\qquad
+ \phi_k\in C_c^\infty(G),\qquad \phi_k\ge0,\quad\int_G\phi_k\,dg=1.
+\end{equation}
+We require common compact support and uniform bounds on each
+derivative, allowing dependence on $W$. We call this the shell
+model. It includes a single determinant. For large $W$ the
+normalizations are positive.
+
+\begin{theorem}\label{shell}
+In the shell model,
+\[
+ \sup_\pi D_\pi\ll B(W).
+\]
+For a predetermined finite set of marked primes, the same supremum
+is $\ll 1/L$, uniformly in the set. This version permits arbitrary
+scalar questions, provided every prime on the list is marked and no
+others are marked.
+
+Both estimates are sharp for $G_\pi$ (optimizing also over the
+predetermined list at each $W$ in the second case) whenever
+$\Pr_P(\det A=k)\gg 1/W$ on a fixed interval
+$uW<k\le vW$ with $b/2<u<v\le b$. In each case deterministic
+scalar questions suffice for sharpness.
+\end{theorem}
+
+For example, sample with weight
+$w(\det(A/Y))\phi((\det A)^{-1/n}A)$ on positive determinant,
+with a nonzero nonnegative $w\in C_c^\infty((0,\infty))$ and
+$\phi$ as in \eqref{shape}. Take $b=\sup\supp w$.
+The lower mass condition then holds on a suitable interval.
+We verify this in Section~\ref{hecke}.
+
+A smooth weight across the whole matrix space can behave
+differently from a shell. The same is true of a hard cutoff.
+
+\begin{theorem}\label{real}
+For integer matrices sampled with the weights below, conditioned
+on nonsingularity, the two suprema $\sup_\pi G_\pi$ and
+$\sup_\pi D_\pi$ are both of the indicated order, up to constants
+depending only on $n$.
+\[
+\begin{array}{ll}
+ \toprule
+ \text{weight on }A & \text{order}\\
+ \midrule
+ \ind_{\{\max |A_{ij}|\le Y\}} & B(W)\,t^\delta\\[2pt]
+ \exp(-\pi\|A\|_F^2/Y^2) & B(W)\,(\log t)^\delta\\
+ \bottomrule
+\end{array}
+\]
+Here $\|\cdot\|_F$ is the Frobenius norm. All lower bounds hold with
+deterministic questions using only primes at most $W^2$.
+\end{theorem}
+
+There is a second way to measure information. Choose a binary
+variable $\Theta$ with $\Pr(\Theta=1)=\pi_0$, and use $P$ for
+$\Theta=1$ and $Q$ otherwise. We use natural logarithms and
+conditional mutual information $I(\Theta;F\mid S)$.
+
+\begin{theorem}\label{info}
+For each fixed $0<\pi_0<1$, the supremum of $I(\Theta;F\mid S)$
+over protocols has the following orders.
+\[
+ \begin{array}{ll}
+ \toprule
+ \text{model} &\text{order}\\
+ \midrule
+ \text{shell with the lower mass condition of Theorem~\ref{shell}}
+        & B(W)t\\
+ \text{cube} & B(W)t^{1+\delta}\\
+ \text{Gaussian} & B(W)t\\
+ \bottomrule
+ \end{array}
+\]
+The upper bounds are uniform over priors and in the shell case
+do not require the lower mass condition. The lower bounds hold
+with deterministic scalar questions involving only finitely many
+primes.
+\end{theorem}
+
+\begin{theorem}\label{lists}
+If the list of marked primes is predetermined, the corresponding
+orders of the suprema, taken also over all finite lists at each
+$W$, are as follows.
+\[
+ \begin{array}{lll}
+ \toprule
+ \text{model} & G_\pi\text{ and }D_\pi & I(\Theta;F\mid S)\\
+ \midrule
+ \text{shell} & 1/L & t/L\\
+ \text{cube} & t/L & t^2/L\\
+ \text{Gaussian} & (\log t)/L & t/L\\
+ \bottomrule
+ \end{array}
+\]
+The same qualifications on priors and shell probabilities apply.
+For all lower bounds one can mark exactly the primes in $(L,W^2]$,
+record their valuations and ask one additional yes-or-no question
+about the valuations.
+\end{theorem}
+
+\begin{theorem}[Valuations alone]\label{only}
+Fix the primes in advance, observe just their valuations for $S$,
+and add their marks for $F$. No other queries are made. Over
+all finite sets of primes the sharp orders are
+\[
+ \begin{array}{llll}
+ \toprule
+ \text{model} & G_\pi & D_\pi & I(\Theta;F\mid S)\\
+ \midrule
+ \text{shell} & 1/L & 1/L & t/L\\
+ \text{cube} & 1/L & 1/L & t/L\\
+ \text{Gaussian} & 1/L & (\log t)/L & t/L\\
+ \bottomrule
+ \end{array}
+\]
+Again the prior and shell qualifications of Theorem~\ref{info}
+apply. Every lower bound holds already for the list of all primes
+up to $W^2$. If the kernel in \eqref{def} may output any full
+record, the resulting ordinary Le Cam deficiency has the same
+sharp order $1/L$ as the testing gain in all three models.
+\end{theorem}
+
+Thus, even on a predetermined list, adding one bit to \emph{both}
+records can increase the largest possible testing gain from the
+marks by an unbounded factor. Without this bit the Gaussian
+exhibits a different separation. Reconstruction preserving the
+reported data is more expensive than the improvement in testing
+distance.
+
+The factors in Theorem~\ref{real} diverge very slowly. Their origin
+is geometric. Near the largest determinant of the real cube,
+the available shapes concentrate on a set of small measure.
+In the Gaussian tail they concentrate near rotations. A scalar
+question can select a divisor from a wider interval while retaining
+this concentration. No observation of marks is needed to choose
+the primes in our lower bounds.
+
+\subsection{Context and proof strategy}
+
+The independent model for prime multiplicities goes back to
+Kubilius. For estimates on prime factors and the total variation
+question see Tenenbaum \cite{Ten} and Gorodetsky \cite{Gor}.
+Local models for integer matrices occur, for example, in the
+work of Wang and Stanley \cite{WS} on Smith forms. We keep the
+embedding of each local image and compare the statistical
+experiments before and after deleting these embeddings. The loss
+in \eqref{def} is a version of comparison by randomization with
+the additional requirement of preserving the reduced record.
+For the general theory of comparison of experiments see
+Torgersen \cite{Torg}.
+
+The Hecke estimates of Clozel, Oh and Ullmo \cite{COU} imply that
+a large unobserved cofactor smooths the shape distribution. We
+will need control even when the observed lattice is chosen using
+earlier mark answers. We first prove a bound along the actual
+sequence of observations by estimating the shortest vector
+after one step. The remaining obstruction is the availability
+of a divisor of the independent index near $W$. This is governed
+by Ford's divisor interval estimates \cite{Ford}. We also give
+an alternative route using Ford, Gabdullin and Pratt \cite{FGP}.
+
+A different occurrence of $B(W)$ in the determinant problem was
+studied in \cite{Law}. There the statistic is the absolute error
+summed over determinant levels against a real and local density
+approximation. Here even a single prescribed determinant is allowed
+in the upper bound of Theorem~\ref{shell}. We do not use the
+sharp discrepancy theorem of \cite{Law}.
+
+\section{Conditioning on a partial lattice}\label{hecke}
+
+Let $a_n(k)$ be the number of sublattices of $\Z^n$ of index $k$,
+$c_n(k)=a_n(k)/k^{n-1}$, and $U_k$ the uniform law on this finite
+set. We identify a lattice $H$ drawn from $U_k$ with the point
+$\xi_H=k^{-1/n}H$ when evaluating a function on $\cX$.
+Triangular Hermite forms give
+\begin{equation}\label{cn}
+ \sum_{j\ge0}c_n(p^j)z^j=\prod_{i=0}^{n-1}(1-p^{-i}z)^{-1},
+ \qquad
+ 1\le c_n(p^j)\le1+O_n(1/p).
+\end{equation}
+The coefficients are multiplicative by the Chinese remainder theorem.
+Also $\sum_{k\le X}c_n(k)\ll X$, by convolution with the function
+one since the remaining factors have summable coefficients with
+weight $1/k$.
+
+At $p$, the Haar probability of a specified image of index $p^j$
+is $p^{-nj}\prod_{i=1}^n(1-p^{-i})$. First require containment,
+then generation modulo $p$ in a basis of the image. Thus
+\begin{equation}\label{local}
+ Q(v_p=j)=c_n(p^j)p^{-j}\prod_{i=1}^n(1-p^{-i}).
+\end{equation}
+Given $V$, the marks are independent and uniform at the prescribed
+indices. For $d$ the product of those indices at any finite list of
+distinct primes, their joint law, combined by the Chinese remainder
+theorem, is $U_d$.
+
+Write $T_m f(\xi)$ for the mean of $f(m^{-1/n}N)$ over index $m$
+sublattices $N$ of the unimodular lattice $\xi$. Write $\nu$ for
+Haar probability on $\cX$, $o=\Z^n$ and $\lambda(\xi)$ for the
+least nonzero length. We give details of the uniform estimate we
+need, since it is important to average over \emph{all} sublattices
+at prime powers.
+
+\begin{lemma}\label{mix}
+There are positive constants $c,C$ depending only on $n$ such that
+\[
+ \|T_m\|_{L^2_0\to L^2_0}\ll m^{-c},\qquad
+ |T_m f(\xi)-\nu f|\ll m^{-c}(1+\lambda(\xi)^{-C})\,\mathcal S(f).
+\]
+Here $L^2_0$ is the mean-zero subspace and $\mathcal S$ is a fixed
+sum of $L^2$ norms of derivatives, including order zero, for the
+left $G$ action. We use smooth $f$ for the second bound.
+\end{lemma}
+\begin{proof}
+The operator is equivariant and preserves $\nu$. Its adjoint
+averages over superlattices with the inverse scaling. Indeed the
+finite correspondence from each Smith type carries invariant
+probability on pairs, with both marginals $\nu$ and uniform
+fibers by transitivity of the stabilizers. Reversal exchanges the
+two types of inclusion, and duality gives the same number of
+choices. Consider $T_m^*T_m$ at $o$. First take an index $m$
+superlattice, then an index $m$ sublattice in it, without scaling
+since the factors cancel. The resulting lattice $N$ has covolume
+one and is rational. Its law is $\Gamma$-invariant, hence the
+operator is a convex combination of normalized rational
+double-coset averages.
+
+Put $r=[\Z^n:N\cap\Z^n]=[N:N\cap\Z^n]$. There are at most
+$a_n(r)^2$ possible outputs for each $r$, by choosing the
+intersection and then its superlattice. Each output has probability
+at most $1/a_n(m)$ by the second step. Thus $r\le m^\eta$ has
+probability $O(m^{-c_1})$ for some $c_1>0$ if $\eta>0$ is small,
+by \eqref{cn}.
+
+For the other terms apply \cite[Theorem 1.1 and the preceding
+formula]{COU} for $\SL_n$ and the singleton highest root.
+A representative of $N$ has determinant one over $\Q$. At $p$
+let $j_p$ be the spread of its elementary divisor exponents.
+They sum to zero and their positive sum is $\ord_p r$,
+so $j_p\ge\ord_p r/n$. Inverting the representative for the left
+quotient convention preserves the spread. The norm on mean-zero
+functions is bounded by the product of
+\[
+ \left[p^{-j_p/2}\left(1+j_p\frac{p-1}{p+1}\right)\right]^\sigma,
+ \qquad \sigma=1/2\ \ (n=2),\quad \sigma=1\ \ (n\ge3).
+\]
+This is $O(r^{-c_2})$ for some $c_2>0$, absorbing the polynomial
+factor with a smaller power first at large primes and then at the
+finitely many remaining primes. Taking a square root gives the
+first assertion. Passing to the adjoint product avoids applying
+the rational result directly to an irrational scalar multiple of
+an integer matrix.
+
+For local evaluation choose a basis for $\xi$ of lengths
+$\ll\lambda(\xi)^{1-n}$ by reduction and Minkowski's second
+theorem. Such a basis also follows by successively projecting along
+a shortest vector and reducing the lifts, which bounds the largest
+basis length by a constant times the last successive minimum.
+The inverse basis matrix is polynomially bounded in
+$1+\lambda^{-1}$ by cofactors. Hence a coordinate ball at the
+identity of radius $c_3(1+\lambda^{-1})^{-C_3}$ maps injectively
+into $\cX$ at $\xi$, since a sufficiently small conjugate of
+a stabilizer element must be the identity in $\Gamma$.
+Local Sobolev evaluation on this ball costs a fixed power of
+$1+\lambda^{-1}$. The left derivatives commute with $T_m$, so
+the first estimate applies to the centered derivatives.
+\end{proof}
+
+Define the periodization
+$f_k(g\Gamma)=\sum_{\gamma\in\Gamma}\phi_k(g\gamma)$.
+Its mean is one and its derivatives are uniformly bounded on a
+common compact set. Each column lattice of index $k$ gives exactly
+its positive bases in this sum. Thus the total weight at $k$ in
+\eqref{shape} is $a_n(k)T_k f_k(o)\sim a_n(k)$ uniformly.
+This proves positivity and, by \eqref{cn}, the mass assertion for
+the example following Theorem~\ref{shell}.
+
+Write $d\parallel k$ when $d\mid k$ and $(d,k/d)=1$. For a fixed
+set of marks with product of indices $d\parallel k$, write $k=dm$.
+The conditional density under $P$ of these marks given $k$, relative
+to $U_d$, is
+\begin{equation}\label{ratio}
+ r_{d,m}(H)=\frac{T_m f_k(\xi_H)}{T_k f_k(o)} .
+\end{equation}
+Indeed, every sublattice of index $m$ in $H$ has unchanged local
+images at the marked primes. These are all the completions, and
+$a_n(d)a_n(m)=a_n(k)$. This identity precedes any conditioning on
+the choice of the marked set. From Lemma~\ref{mix} and boundedness
+of $f_k$ we obtain, for some $c,C>0$,
+\begin{equation}\label{R}
+ |r_{d,m}(H)-1|\ll
+ \min\{1,(d/W)^c(1+\lambda(\xi_H)^{-C})\}\qquad (aW\le dm\le bW).
+\end{equation}
+
+\section{Reconstruction on a decision tree}\label{tree}
+
+Here and below a product of marked indices uses each prime just
+once. A fixed reduced record $s$ specifies the product $d$ and
+a set $\mathcal B_s$ of mark tuples $H$ compatible with the
+choices made along the history. It also specifies the scalar
+likelihood $\ell_s(V)$, the product of the probabilities of
+the recorded scalar answers evaluated at $V$, restricted to the
+specified mark valuations. The likelihood of the path given $V$
+and the marks factors as
+\[
+ \ell_s(V)\ind_{\mathcal B_s}(H).
+\]
+To see this, read the record in order. A scalar response contributes
+the same function of $V$ for every compatible tuple because the
+identity of the question is retained. The next request or decision
+to stop imposes only a condition on the answers already listed and
+the marks. Repeated marks impose the same value wherever they are
+used. No independence of a data-dependent set of marks is assumed.
+
+Write $a_s=\E_P\ell_s(V)$ and $b_s=\E_Q\ell_s(V)$. Given $s$,
+the two \emph{joint} masses of $s,H$, expressed as densities with
+respect to $U_d$, are
+\begin{equation}\label{leaf}
+ a_s r_s(H)\ind_{\mathcal B_s}(H),\qquad
+ b_s\ind_{\mathcal B_s}(H).
+\end{equation}
+Here $r_s$ averages \eqref{ratio} over $k$ under $P$ tilted
+by $\ell_s$, when $a_s>0$. We set $r_s=1$ otherwise.
+This also holds for a general weight on matrices with either
+sign, periodizing the total weight on positive bases after a
+column reflection for the negative sign.
+
+Let $p_s=P_S(s)$, $q_s=Q_S(s)$ and
+$h_s=\dto(P_{F\mid s},Q_{F\mid s})$, putting $h_s=0$ if
+$p_sq_s=0$. Draw the missing answers from whichever conditional
+law has the larger record mass. The sum of the two reconstruction
+errors is then $\sum_s e_s$, where
+\begin{equation}\label{cost}
+ e_s=\min(p_s,q_s)h_s\le
+ \min\left(q_s,\ b_s\int_{\mathcal B_s}|r_s-1|\,dU_d\right).
+\end{equation}
+Indeed, if both masses are positive let $X=r_s(H)$ under
+$U_d$ conditioned on $\mathcal B_s$, and $z=\E X$.
+If $z\le1$, $h_s=\E(1-X/z)_+\le \E(1-X)_+$. For $z\ge1$
+use $h_s=\E(X/z-1)_+\le\E(X-1)_+$. This proves \eqref{cost}
+even when the history has very small likelihood under one law.
+
+In particular, if $|r_{d,m}-1|\le R_d(H)$ uniformly over possible
+completions, summing gives
+\begin{equation}\label{expect}
+ D_\pi\le\sum_s e_s\le\E_Q R_d(H)
+\end{equation}
+where $d,H$ are the \emph{actual} final product and lattice
+under $Q$. Put $R_d=0$ if there are no completions under $P$.
+
+In fact the exact cost of record-preserving reconstruction is
+\[
+ D_\pi=\max_{0\le z\le1}\sum_s h_s\min\{z p_s,(1-z)q_s\}.
+\]
+On each record every reconstruction is weakly dominated for
+both errors by some mixture of the two conditional laws. This
+follows by the triangle inequality, since along the mixture the
+two distances sum to $h_s$ and range from zero to $h_s$.
+For finitely many records apply finite minimax to the two affine
+risks in the mixture weights. For fixed $z$ choose the conditional
+law of larger weighted mass on each record. Countable tails cost
+at most the sum of omitted $p_s+q_s$, proving the formula.
+
+\subsection{Two limitations}
+The query identities in $S$ matter. In dimension two take the shell
+model at one $k$ with $\ord_2 k=1$. Request $v_2$, and on $v_2=1$
+read the mark and label it by $j\in\Z/3\Z$. Ask for
+$j+\ind_{\{V\text{ has finite support}\}}\pmod3$. If the function
+itself were hidden, the scalar response on this branch would be
+asymptotically uniform under both laws, by \eqref{ratio} with $d=2$.
+The full records distinguish them perfectly, and the branch has
+fixed positive probability under $Q$.
+
+Also one cannot generally reconstruct simultaneously under all
+radial laws. Take $n=2$, $W=p$ an odd prime, and the two laws at
+$k=p,2p$. Ask for $v_p$ and its mark. Both reduced records are
+identical. Choose the same shape function supported near the
+identity in $G$. Then $f$ and $T_2 f$ can have disjoint support,
+since $o$ is distinct from all its normalized index-two
+sublattices and the correspondence is finite locally. By
+\eqref{ratio} the mark laws are disjoint.
+
+\section{Controlling the observed shape}\label{shapedrift}
+
+We first prove a bound for the shell model which takes account of
+the order of requests. Consider a uniform index $q$ sublattice
+$N$ of $\xi$ and put $\lambda'=\lambda(q^{-1/n}N)$,
+$\lambda=\lambda(\xi)$. For any fixed primitive vector of $\xi$
+its order $j$ modulo $N$ has law
+\[
+ \Pr(j=u)=\frac{u^{n-1} a_{n-1}(q/u)}{a_n(q)},\qquad u\mid q.
+\]
+Indeed project along this vector. The image has index $q/u$ in
+the projected lattice, and each lift is given by a homomorphism
+from that image to $\Z/u\Z$. In particular
+\[
+ q\,\E j^{-n}=1,\qquad
+ \E j^{1-n}\ll q^{-1}\tau(q).
+\]
+Here $\tau$ is the divisor count. The first identity uses
+$\sum_{s\mid q}s a_{n-1}(s)=a_n(q)$ from \eqref{cn}. For the
+second use $c_{n-1}(s)\le c_n(q)$ for $s\mid q$.
+
+The number of nonzero vectors of $\xi$ of length at most $R$ is
+$\ll(R/\lambda)^{n-1}+R^n$. Use packing if their span is proper,
+and otherwise use $n$ independent vectors to bound the covering
+radius by $O(R)$ and count by volume. Summing over primitive
+directions with $R=\epsilon q^{1/n}/j$ gives
+\[
+ \Pr(\lambda'<\epsilon)
+   \ll \epsilon^n+ q^{-1/(2n)}(\epsilon/\lambda)^{n-1}
+\]
+by $\tau(q)\ll q^{1/(2n)}$. At $\xi=o$ the vector count is
+$\ll R^n$ at all radii, giving
+\begin{equation}\label{cusp}
+ U_q\{\lambda(\xi_H)<\epsilon\}\ll\epsilon^n .
+\end{equation}
+In general integrate the tail bounded also by one. For
+$0<s<n-1$ and $\beta=s/(2n(n-1))$ this gives
+\begin{equation}\label{drift}
+ \E(\lambda')^{-s}\le C_0(1+q^{-\beta}\lambda^{-s}).
+\end{equation}
+
+Under $Q$, let $d_*$ be the product just before first exceeding
+$bW$, or the final product if this never happens. Then in the
+shell model, for some $\alpha>0$,
+\begin{equation}\label{path}
+ D_\pi\le\sum_s e_s\ll \E_Q(d_*/W)^\alpha .
+\end{equation}
+To see this, condition on $V$ and all scalar random seeds.
+At each fresh positive mark, with all earlier answers given,
+the next index $q$ is known. A uniform local choice, independent
+of these answers, gives a uniform index $q$ sublattice of the
+current one by coprimality. Omit repeated and trivial marks and
+stop before the first crossing. There are at most
+$\lfloor\log_2(bW)\rfloor$ included steps.
+
+For the successive products $d_i$ and normalized minima $\lambda_i$
+start at $d_0=\lambda_0=1$. By taking a sufficiently small power
+of the second member of the minimum in \eqref{R}, we can use
+$R_d(H)=C(d/W)^\alpha(1+\lambda(\xi_H)^{-s})$ for $d\le bW$
+with $\alpha<\beta$, and zero above $bW$. For $q$ sufficiently
+large, \eqref{drift} bounds the conditional expectation of
+$d_{i+1}^\alpha\lambda_{i+1}^{-s}$ by
+$d_i^\alpha\lambda_i^{-s}+C_0d_{i+1}^\alpha$.
+For the remaining $q$ the first coefficient can be replaced by
+a constant $C_1\ge1$. Divide the process by $C_1$ to the power
+of the number of these small steps taken so far. The divisor is
+bounded since each prime occurs only once. Iterating and using
+$\sum_i d_i^\alpha\ll d_*^\alpha$ pathwise proves \eqref{path}
+by \eqref{expect}. On crossing paths the desired final contribution
+is zero. This argument uses no independence between coordinates
+of $V$.
+
+\section{Divisor probabilities}\label{div}
+
+For real $D$ sufficiently large put
+$B(D)=(\log D)^{-\delta}(\log\log D)^{-3/2}$. Write $d\mid V$
+if $\ord_p d\le v_p$ at every prime and $d\parallel V$ if in
+addition equality holds whenever $p\mid d$. Let
+$N_D=\#\{D<d\le2D:d\mid V\}$.
+
+\begin{lemma}\label{ford}
+Suppose $\eta_0\le\eta\le(\log\log D)^C$ with fixed
+$\eta_0>0,C>0$. Then
+\begin{align}
+ Q(\exists d\mid V,\ D<d\le De^\eta)
+ &\asymp B(D)\eta^\delta .\label{fordhit}
+\end{align}
+The same holds if $d$ must be squarefree and $d\parallel V$.
+Also
+\begin{equation}\label{fgp}
+ \E_Q N_D^{1/10}\ll B(D).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{local}, $V$ is the vector sum of the orders of one
+Haar integer $Z\in\prod_p\Z_p$ and those of an independent
+finite positive integer $J$. For $J$ take independent geometric
+variables on $\{0,1,\ldots\}$ of ratios $p^{-i}$ for
+$2\le i\le n$ and add at each $p$. We have $\Pr(J=1)>0$,
+$\E J^s<\infty$ for $0<s<1$, and $\E\tau(J)<\infty$ by Euler
+products.
+
+For $Z$ the divisibility question is a finite congruence condition.
+Apply Ford \cite[Theorem 1]{Ford} to integers up to $X$ and send
+$X\to\infty$ with $D,\eta$ fixed. In this range the proportion
+has order
+$(\eta/\log D)^\delta(\log(2\log D/\eta))^{-3/2}$
+for $\eta\ge\log2$, with the same order at fixed smaller positive
+width by the adjoining range of the theorem.
+The lower bound restricted to squarefree integers
+\cite[Theorem 3, $\Delta=X$]{Ford} suffices to give the stronger
+hit condition on $Z$. Indeed each such hit has order exactly one
+at the primes of the divisor, a finite cylinder condition.
+For $V$ take $J=1$ below. Above, restrict to $J\le\sqrt D$
+and sum over divisors $e$ of $J$ using the bound at $D/e$.
+The omitted probability is polynomially small.
+
+For \eqref{fgp} first take $Z$ alone. Theorem 1.1 of
+\cite{FGP}, with the same limit in $X$, gives for
+$1\le r\le(\log D)^{0.3}$
+\[
+ \Pr(N_D\ge r)\ll B(D)\log(2r)\,r^{-0.52}.
+\]
+Indeed its exponent function
+$E(v)=(1+v)\log(e\log2/(1+v))/\log2$ is concave with
+$E(0)=1-\delta$, $E'(0)<-0.52$. Larger counts contribute
+$O((\log D)^{-0.27})$ to the moment since $\E N_D\ll1$.
+Dyadic summation proves the assertion. Reinsert $J$ as before,
+using subadditivity of the fractional power and bounding the
+tail by $\E(\tau(J)\ind_{J>\sqrt D})\ll D^{-c}$ for some $c>0$.
+Here the $Z$ moment is bounded at all scales by its first moment.
+\end{proof}
+
+\subsection{Two ways of summing over adaptive choices}
+
+Since $d_*\mid V$, a dyadic sum of \eqref{fordhit} gives
+$\E_Q(d_*/W)^\alpha\ll B(W)$ for $d_*\le bW$. The range
+$d_*\le\sqrt W$ is negligible. This proves the first upper bound
+of Theorem~\ref{shell} by \eqref{path}.
+
+For later use the following alternative applies even if no
+bound along a path is available. If for every $D<d\le2D$ one
+has nonnegative functions $J_d(H)$ with
+$\int J_d\,dU_d\le z$, then
+\begin{equation}\label{block}
+ \E_Q\big[\ind_{D<d\le2D}\min(1,J_d(H))\big]
+ \le \E_Q\min(1,zN_D)\ll z^{1/10} B(D)
+\end{equation}
+for the data-dependent final $d$. Indeed, given $V$, simultaneously
+form the mark tuple for every possible $d\parallel V$ in the block.
+They need not be independent. Their expected sum of $J_d$ is
+at most $zN_D$. Use the bound by one as well and then \eqref{fgp}.
+The same argument permits an upper bound on the contribution
+from a block of records in \eqref{cost} when the \emph{minimum}
+is taken \emph{after} integration over $\mathcal B_s$.
+For clarity, fix $V$ and realize all scalar answers using a tape of
+independent uniform variables. For each $d$ the compatible sets
+$\mathcal B_s$ for these answers are disjoint, since the mark
+tuple determines the path. Integrate first over the tape and
+$V$ or, equivalently, weight each such set by $b_s$. When the
+bound by one is used for the whole block, the sets for different
+$d$ are disjoint as events in the full mark space.
+Thus for an envelope $|r_s-1|\le J_d$ on all the relevant records,
+\begin{equation}\label{blocke}
+ \sum_{s:\ D<d\le2D} e_s\le\E_Q\min(1,zN_D).
+\end{equation}
+Both \eqref{block} and \eqref{blocke} hold with a constant in
+place of $B(D)$ for bounded $D$.
+
+\subsection{Predetermined primes}
+
+For a fixed finite set $\mathcal P$ the marked product
+$d=\prod_{p\in\mathcal P}p^{v_p}$ satisfies
+\begin{equation}\label{fixed}
+ Q(D<d\le2D)\ll 1/\log D\qquad (D\ge3)
+\end{equation}
+uniformly in $\mathcal P$. Expand $\log d=\sum_{p\mid d}v_p\log p$.
+For $d^{(p)}=d/p^{v_p}$, \eqref{local} implies
+$\Pr(d^{(p)}\in I)\le C\Pr(d\in I)$ on every interval,
+by imposing $v_p=0$. Hence
+\[
+ \E_Q[\log d\,\ind_{D<d\le2D}]
+ \ll \E_Q\sum_{D/d<p^j\le2D/d}\frac{j\log p}{p^j}
+ \ll 1 .
+\]
+The last bound is Chebyshev's for primes and absolute convergence
+for higher powers. Given $V$ the final tuple has law $U_d$
+regardless of the order of requests. Thus \eqref{cusp},
+\eqref{R} and \eqref{expect} give
+$D_\pi\ll\E_Q[(d/W)^\alpha\ind_{d\le bW}]$ for small $\alpha>0$.
+Summing \eqref{fixed} proves the required upper bound.
+
+\subsection{Sharpness for predetermined primes}
+Use every prime in $(uW,vW]$ and also at primes
+at most $C$, where $C>1$ is fixed and sufficiently large. Report just the
+valuations and marks at these primes. Consider a scalar pattern
+with a single prime $p$ in the first interval of order one,
+all other reported valuations zero. Under $P$ this requires
+$k=p$, with mass $\gg1/W$. Under $Q$ the mass is
+$\asymp1/(p\log C)$, with absolute comparison constants for each fixed
+$C$ as $W\to\infty$ by \eqref{local} and Mertens' theorem.
+Choose $C$ so this is the smaller mass.
+All shapes under $P$ are in a fixed compact subset of $\cX$.
+Its complement has $U_p$ mass bounded away from zero by
+Lemma~\ref{mix} applied to a smooth bump supported there.
+Thus a fixed positive fraction of the smaller mass is lost in
+the overlap $\sum\min(P,Q)$ when the mark is restored. Summing
+over $p$ gives $G_\pi\gg1/L$ by the prime number theorem.
+
+\section{Real matrix weights}\label{arch}
+
+We establish uniform estimates up to a parameter measuring the
+distance to the boundary of the cube or the depth of the Gaussian
+tail. By reflecting one column, the laws of $V$ and the marks are
+unchanged on conditioning the two models of Theorem~\ref{real}
+on positive determinant. Put
+\[
+ h(B)=\ind_{\{\max |B_{ij}|\le1\}}\quad\text{or}\quad
+ h(B)=e^{-\pi\|B\|_F^2},\qquad
+ \Delta=\max_{[-1,1]^{n^2}}\det,\quad l=n^2-1 .
+\]
+For $x=k/W>0$ and $Z(x)>0$ set
+\[
+ \beta_x(g)=h(x^{1/n}g),\qquad Z(x)=\int_G\beta_x(g)\,dg,\qquad
+ f_x(g\Gamma)=Z(x)^{-1}\sum_{\gamma\in\Gamma}\beta_x(g\gamma).
+\]
+We use $f_x$ in \eqref{ratio} in place of $f_k$. For $U\ge2$
+call $x$ admissible if
+\[
+ x\le\Delta-U^{-1}\quad\text{in the cube},\qquad
+ x\le U\quad\text{in the Gaussian}.
+\]
+
+\begin{lemma}\label{archlemma}
+There exist constants $c,C>0$ depending only on $n$ such that
+on the admissible range, with $M=m/x$,
+\begin{equation}\label{archmix}
+ |T_m f_x(\xi)-1|
+ \ll U^C \min\{1,M^{-c}(1+\lambda(\xi)^{-C})\}.
+\end{equation}
+As $x\downarrow0$, $Z(x)\asymp x^{1-n}$ for both models.
+As $x\uparrow\Delta$ the cube satisfies
+$Z(x)\gg(\Delta-x)^l$.
+For the Gaussian with $T=\pi x^{2/n}\ge1$ we have
+\begin{equation}\label{gaus}
+ Z(x)\gg e^{-nT}T^{-l/2},\qquad
+ \sup_{\xi\in\cX} f_x(\xi)\ll T^{l/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first prove a uniform counting bound. For a lattice of
+covolume $D$ in dimension $n$ the number of ordered bases of
+length at most $R$ in each column is
+\begin{equation}\label{bases}
+ \ll R^{n(n-1)}D^{1-n}.
+\end{equation}
+Assume a basis exists, so all successive minima
+$\lambda_1,\ldots,\lambda_n$ are at most $R$. Given a primitive
+first vector $v$, project along it and count bases in covolume
+$D/|v|$. Each of the remaining columns has $O(R/|v|)$ possible
+lifts. By induction from dimension one the required sum is
+\[
+ \ll R^{(n-1)^2}D^{2-n}
+       \sum_{\substack{v\ {\rm primitive}\\0<|v|\le R}} |v|^{-1}.
+\]
+Below the second minimum only the two shortest primitive vectors
+can occur, contributing $\ll R^{n-1}/D$. In dyadic shells up to
+radius $r$ whose ball spans dimension $j\ge2$, the count is
+$\ll r^j/(\lambda_1\cdots\lambda_j)$ by the covering radius in
+that span and Minkowski's second theorem. The sum of reciprocal
+lengths for each $j$ is again $\ll R^{n-1}/D$ by a geometric
+progression and $\lambda_i\le R$. This proves \eqref{bases}.
+
+Put $R=x^{-1/n}$. Applying \eqref{bases} and then unfolding gives
+an upper bound $O(R^{n(n-1)})$ for both the periodized numerator
+and the integral, with dyadic summation for the Gaussian.
+On the surface $\det B=x$, Haar measure in $B=x^{1/n}g$
+is a constant times $x^{1-n}dS(B)/|\nabla\det B|$ by scaling and
+invariance. For small $x$ a fixed chart near a rank $n-1$ matrix
+in the interior gives the matching lower bound. Near $\Delta$,
+scale a maximizing matrix by $(x/\Delta)^{1/n}$. One cofactor
+is bounded away from zero. Vary the other $l$ coordinates by
+at most $c_0(\Delta-x)$ and solve for the last, remaining inside
+the cube for small $c_0$. This gives the stated lower bound.
+On compact interior $x$ ranges the same chart argument gives
+uniform positivity.
+
+For the Gaussian write $E(g)=\|g\|_F^2-n\ge0$. At the identity
+the first derivative of $E$ vanishes. Integration over a ball of
+radius $c_0/\sqrt T$ gives the lower bound in \eqref{gaus}.
+Also $\sum_\gamma e^{-E(g\gamma)/2}$ is uniformly bounded by
+\eqref{bases}. This proves the upper bound in \eqref{gaus}
+and hence $\sup f_x\ll U^C$ in both models.
+
+For $0<\epsilon<c_0 U^{-C_0}$ with $C_0$ sufficiently large,
+let $\beta^\pm(g)=h(g/(R(1\pm C_2\epsilon)))$.
+Then
+\begin{equation}\label{dilate}
+ \int_G \beta^\pm(g)\,dg=Z(x)(1+O(U^C\epsilon)).
+\end{equation}
+For the cube the difference is confined to strips where one
+absolute entry is in $R[1-C_2\epsilon,1+C_2\epsilon]$.
+Average left translation scaling that row by $e^s$ and another
+by $e^{-s}$ for $0\le s\le1$. Each point contributes for at
+most $O(\epsilon)$ time in an enlarged cube of Haar mass
+$O(R^{n(n-1)})$. For the Gaussian at $T\ge1$ differentiate the
+dilation, using $\epsilon T\ll1$ and
+$\int_G(1+E)e^{-E/2}<\infty$. The difference is
+$O(\epsilon T e^{-nT})$. At $T\le1$ bound the differentiated
+Gaussian by a constant times a wider Gaussian. These bounds
+prove \eqref{dilate}.
+
+For completeness, simultaneous averaging over the real group
+and the finite correspondence is needed when $x$ is small.
+Let $\rho_{\xi,\epsilon}$ be the density on $\cX$ obtained by
+acting on $\xi$ by uniform Haar measure on an $\epsilon$-ball
+at the identity. Its $L^2$ norm is
+$\ll\epsilon^{-C}(1+\lambda(\xi)^{-C})$, since the multiplicity
+in a bounded neighborhood is bounded by counting stabilizer
+elements there, polynomially many by the basis argument of
+Lemma~\ref{mix}. With
+$\pi(\beta)f(z)=\int_G\beta(g) f(g^{-1}z)\,dg$,
+the two quantities
+\[
+ \left\langle T_m\pi(\beta^\pm/Z(x))\rho_{o,\epsilon},
+                         \rho_{\xi,\epsilon}\right\rangle
+\]
+bound $T_m f_x(\xi)$ from below and above, respectively taking
+the minus and plus signs. Indeed the convolution kernel at
+$g\Gamma,h'\Gamma$ is $\sum_\gamma\beta(g\gamma h'^{-1})$.
+Small perturbations on both sides change either matrix norm
+by factors $1+O(\epsilon)$, and the Hecke correspondence commutes
+with the left action. Choose $C_2$ large enough.
+
+On mean-zero functions we use the spectral transfer estimate
+in the proof by Gorodnik and Nevo \cite[Theorem 4.5 and Remark 4.6(ii)]{GN}
+for $\SL_n(\R)/\SL_n(\Z)$. The operator norm for a probability
+density $\beta$ is $\ll\|\beta\|_{3/2}^{c_1}$ for some $c_1>0$.
+Indeed apply the tensor power bound there and the Kunze--Stein
+inequality with exponent $3/2$, before specializing to sets.
+At small $x$ our two densities have bounded mass and supremum
+$O(x^{n-1})$. Else use the mass alone. Removing the constant
+and using Lemma~\ref{mix} gives
+\[
+ |T_m f_x(\xi)-1|\ll U^C\epsilon+
+ \epsilon^{-C}(1+\lambda(\xi)^{-C})m^{-c_2}\min(1,x^{c_3}).
+\]
+For $M=m/x\ge1$ the last two factors involving $m,x$ give a
+negative power of $M$. Choose
+$\epsilon=c_0 U^{-C_0} M^{-c_4}$ for sufficiently small $c_4>0$.
+Together with the supremum bound this gives \eqref{archmix}.
+\end{proof}
+
+\subsection{The cost of a long interval}
+
+Take $U=L$ in the cube and $U=(C_3t)^{n/2}$ in the Gaussian,
+with $C_3$ sufficiently large. Discard inadmissible $k/W$ and
+renormalize. This costs $O(1/L)$ in total variation. Indeed the
+total weight is $\asymp Y^{n^2}$ by comparison with an interior
+box and the unrestricted sum. Near the maximum determinant a
+cofactor is bounded away from zero, so varying its entry forces
+this entry within $O(U^{-1})$ of an endpoint in scaled coordinates.
+Counting the strips costs $O(U^{-1}+Y^{-1})$ in proportion.
+In the Gaussian case $\|A/Y\|_F^2\ge n x^{2/n}$ by the singular
+values, and using half the exponential gives the required saving.
+Any reconstruction rule for the truncated model costs at most
+twice the discarded probability extra in the original comparison,
+by contraction on the input and the triangle inequality at the
+output. Define it arbitrarily on impossible records.
+
+For $T_k f_x(o)$, Lemma~\ref{archlemma} applies with $M=W$,
+giving $1+o(1)$ uniformly, with a power saving. For the numerator
+of \eqref{ratio} take $M=W/d$. Thus for $d\le W$ we have
+an envelope
+\[
+ |r_{d,m}(H)-1|\ll U^C\min\{1,(d/W)^c(1+\lambda(\xi_H)^{-C})\}
+\]
+whose $U_d$ mean is $\ll U^C(d/W)^{c'}$ for some $c'>0$ by
+\eqref{cusp}. For $d<W/U^A$ use \eqref{blocke} on dyadic blocks.
+The sum for $\sqrt W\le d<W/U^A$ is
+$\ll B(W)(U^C U^{-Ac'})^{1/10}\ll B(W)$ for $A$ sufficiently
+large, and the rest has a power saving. For the whole remaining
+range $W/U^A\le d\le (\Delta+1)UW$ use $e_s\le q_s$ and
+\eqref{fordhit}. The sum is
+\begin{equation}\label{wider}
+ \ll B(W)(\log U)^\delta.
+\end{equation}
+This proves the upper bounds of Theorem~\ref{real}.
+
+One may dispense with \eqref{fgp} in this proof. For the small
+products interpolate the envelope as in \eqref{path}, and stop
+the auxiliary path before crossing $W/U^A$. The resulting bound
+is $O(U^{C-A\alpha}B(W))$ by dyadic summation of \eqref{fordhit}
+at that threshold. Paths crossing it have zero final contribution
+to the small-product sum. This version also suffices for the
+information bound below.
+
+\section{Selecting divisors of small individual probability}\label{supply}
+
+We need many possible answers $d$ whose combined probability
+under $Q$ is large, but whose individual probabilities can be
+matched under $P$.
+
+\begin{lemma}\label{filter}
+Let $I=(D,De^\eta]\subset[WL^{-C},WL^C]$ with
+$\eta_0\le\eta\le \sigma/4$, $\sigma\ge100$,
+$\sigma\ll t$ and $\eta\asymp\sigma$, with fixed $\eta_0>0$.
+There is a deterministic function of the valuations at primes at
+most $W^2$ returning either zero or a squarefree $d\parallel V$
+in $I$, all of whose prime factors exceed $e^\sigma$.
+Its positive outputs have the form $d=cp$, with $c\le W^{1/10}$,
+$p>W^{0.8}$ prime. For each retained $c$, \emph{all} primes
+$D/c<p\le De^\eta/c$ occur, with probabilities under $Q$
+\begin{equation}\label{supplyq}
+ q_{cp}=\frac{\beta_c c_n(p)}{cp},\qquad
+ L^{-2}\le\beta_c\le L^{-c_0},\quad c_0=0.0004,
+ \qquad \sum_{d>0}q_d\gg B(W)\eta^\delta.
+\end{equation}
+The implied constants may depend on the fixed parameters.
+\end{lemma}
+\begin{proof}
+Call $c\mid a$ isolated if $|\log(c'/c)|>\sigma$ for all other
+divisors $c'\mid a$. We use Ford \cite[p.~395, display before (5.5)]{Ford}
+with his $g=1$, $\alpha=1/10$, $y=W$, width parameter
+$\eta_{\rm Ford}=\sigma$, $u=\sigma/L$. It gives
+\[
+ \sum_a \frac{\#\{c\mid a:\ c\text{ isolated}\}}a
+ \gg (L/\sigma)^{2-\delta} t^{-3/2},
+\]
+over squarefree $a\le W^{1/10}$ with all prime factors exceeding
+$e^\sigma$. Indeed the count with our strict
+isolation condition is at least
+$3\tau(a)-2W(a;\sigma)$ with Ford's closed-distance ordered pair count
+including the diagonal. Each nonisolated divisor contributes at
+least one additional ordered pair. Our $\sigma$ is in the indicated range for large $W$.
+
+Require the product of prime powers of $V$ for
+$e^\sigma<r\le W^2$ to equal $ap$, with $a$ as above and
+$p\in(D/c,De^\eta/c]$ for an isolated $c\mid a$. Report $cp$.
+The prime $p$ is identifiable and the intervals for distinct
+isolated $c$ of the same $a$ are disjoint. Otherwise report zero.
+Each triple has probability
+\[
+ C_\sigma\frac{c_n(a)c_n(p)}{ap},\qquad
+ C_\sigma=\prod_{e^\sigma<r\le W^2,\ r\ {\rm prime}} Q(v_r=0)
+ \asymp \sigma/L
+\]
+by \eqref{local} and Mertens' theorem. The sum of $1/p$ over
+each prime interval is $\asymp\eta/L$ by the prime number theorem.
+This proves the mass bound before filtering. The formula for
+$q_{cp}$ holds with $\beta_c=C_\sigma c\sum_a c_n(a)/a$ over
+the eligible $a$ with $c$ isolated.
+
+Retain only triples with $\omega(a)+1\le1.5t$ and
+$\omega(c)+1\ge0.55t$. This preserves entire prime intervals.
+Here $\omega$ counts distinct prime factors.
+Put $I_0(z)=1-z+z\log z$. The first rejection has probability
+$O(L^{-I_0(1.5)})$ by the exponential moment bound, since the
+independent positive probabilities are $1/p+O(1/p^2)$
+and their sum up to $W^2$ is $t+O(1)$. For the second note
+\[
+ Q(d\parallel V)\le c_n(d)/d\ll t^{C_5}/d\qquad (d\le W^2)
+\]
+by \eqref{cn}, Mertens' estimate up to $L^2$ and the trivial
+bound on the number of larger primes dividing $d$.
+For $0<z<1$,
+$\sum_{j\le X} z^{\omega(j)}\ll_z X(\log X)^{z-1}$ for $X\ge3$.
+Indeed multiply the summands by $\log j$ and expand over exact
+prime powers, use $\sum_{p^a\le R}a\log p\ll R$ and the Euler
+bound $\sum_{r\le X}z^{\omega(r)}/r\ll(\log X)^z$, and separate
+$j<\sqrt X$. Taking $z=0.55$ on $O(t)$ dyadic intervals gives
+a total loss $\ll t^{C_5+1}L^{-I_0(0.55)}$.
+Both exponents $I_0(1.5)$ and $I_0(0.55)$ exceed $\delta$.
+All losses
+are $o(B(W))$.
+
+For a surviving $d$, given $d\parallel V$, the primes in
+$(e^\sigma,W^2]$ outside $d$ contribute at most $0.95t$ positive valuations
+if $d$ is returned. Their mean before this restriction is
+$t+O(\log t)$ by the same reciprocal prime bound. The exponential
+moment with parameter $\log(0.95)$ gives probability
+$L^{-I_0(0.95)+o(1)}$. As $I_0(0.95)>c_0$, the upper
+bound for $\beta_c$ follows. Finally discard $c$ with
+$\beta_c<L^{-2}$. The loss is $O((1+\eta)L^{-2})$ by the
+harmonic sum over $d$, since $d=cp$ determines $c,p$ uniquely.
+\end{proof}
+
+\subsection{The lower bound in a shell}
+
+Apply Lemma~\ref{filter} in $(uW,vW]$ with $\sigma$ a sufficiently
+large constant. Use the following scalar
+question. If $V$ has finite support, return its integer $k$ when
+$k$ belongs to the set of positive outputs of the filter and zero
+otherwise. If the support is infinite, return the filter output.
+The first case occurs almost surely under $P$, the second almost
+surely under $Q$ by independence and \eqref{local}. For output
+$d>0$ ask for all marks at $p\mid d$. The output gives their
+valuations. On this record $a_d=P(k=d)\gg1/W$ and
+$q_d\ll L^{-c_0}/d$. As for predetermined primes, a fixed
+positive proportion of $U_d$ is outside the compact set
+supporting the actual shapes, by Lemma~\ref{mix}. Thus at least
+this proportion of $q_d$ is lost from the overlap on restoring
+the marks. Summing proves the remaining part of Theorem~\ref{shell}.
+
+Here and below the branch test uses only primes up to $W^2$
+at negligible cost. Form $J_0=\prod_{p\le W^2}p^{v_p}$.
+Use the finite-support rule with $k=J_0$ when
+$W/L^2\le J_0\le WL^2$, including zero on unassigned values,
+and the other rule otherwise. Every queried valuation is still
+certified. Under $Q$ the probability of using the first rule is
+$O(t/L)$ by \eqref{fixed} over dyadic intervals.
+Under $P$ this version is exact for large $W$ in the shell.
+In the real models below the probability of $k$ outside this range
+is $O(L^{-2})$. Indeed for small $x$ use \eqref{pkreal} below,
+$Z(x)\ll x^{1-n}$ and $\sum_{k\le X}c_n(k)\ll X$, and for large
+$x$ use the Gaussian tail or bounded support. Thus both records
+are coupled to the stated precision.
+
+\section{The geometry of the lower bounds}\label{match}
+
+On admissible levels of either real model we have
+\begin{equation}\label{pkreal}
+ P(k)\asymp W^{-1} c_n(k)x^{n-1}Z(x)
+\end{equation}
+by the normalizer estimate and the count of bases.
+We will assign distinct integers $k(d)$ to the positive outputs
+of Lemma~\ref{filter}, with $d\parallel k(d)$ and $P(k(d))\ge q_d$.
+For finite support return $d$ on $k=k(d)$
+and zero otherwise. For infinite support use the filter. Again
+request the marks of $d$. When the true marks have support of
+$U_d$ mass $o(1)$, the loss of overlap is at least $(1-o(1))q_d$.
+For the Gaussian we must also control the likelihood on a set
+of positive $U_d$ mass.
+
+\subsection{The Gaussian}
+
+Fix $0<\epsilon<1/10$ and use
+$I=(Wt^{n/2-2\epsilon},Wt^{n/2-\epsilon}]$ with
+$\sigma=4\epsilon\log t$. For each retained $c$ put
+\[
+ b_c=\log(1/\beta_c)\in[c_0t,2t],\qquad
+ R_c=W(b_c/(n\pi))^{n/2},\qquad u=R_c/(cp),\qquad m=\lfloor u\rfloor.
+\]
+We have $t^\epsilon\ll u\ll t^{2\epsilon}$. Keep only primes
+satisfying
+\begin{equation}\label{tuning}
+ \eta'\le u-m\le2\eta',\qquad c_n(m)\le C_1
+\end{equation}
+for a large fixed $C_1$ and a small fixed $\eta'>0$ chosen below.
+Return zero for the other primes. Each surviving probability
+$q_{cp}$ is unchanged.
+
+This retains a positive fraction of the reciprocal prime sum for
+each $c$. The $u$ interval has endpoint ratio $t^\epsilon$.
+On each complete dyadic subinterval $[M,2M]$ it contains
+$\gg M$ integers $m$ with $c_n(m)\le C_1$ by the mean bound
+after \eqref{cn}. Omit the endpoints. For each such $m$ use
+the prime interval
+\[
+ \left[\frac{R_c}{c(m+2\eta')},\frac{R_c}{c(m+\eta')}\right].
+\]
+Its relative length is $\asymp\eta'/m$, so the prime number
+theorem with classical remainder $O(Xe^{-c'\sqrt{\log X}})$
+gives reciprocal sum $\gg\eta'/(mL)$ uniformly, since
+$p>W^{0.8}$ and $m\le t^{3\epsilon}$. Summing over
+$\gg\log t$ complete dyadic subintervals gives
+$\gg\eta'\log t/L$ as required.
+
+Assign $k=dm$. Since $m<e^\sigma$, $d$ is exactly the part of
+$k$ supported on primes above $e^\sigma$. This proves both
+injectivity and coprimality. With $x=k/W$, $T=\pi x^{2/n}\asymp t$,
+these $x$ are admissible for the earlier choice of sufficiently
+large $C_3$. Equations \eqref{pkreal}, \eqref{gaus} and the upper
+bound $Z(x)\ll e^{-nT}$ give
+\[
+ \log\frac{P(k)}{q_d}
+   =b_c-nT+O(\log t)
+   =b_c(1-(m/u)^{2/n})+O(\log t).
+\]
+Here $c_n(k)\ll t^{O(1)}$ as in Lemma~\ref{filter}.
+Thus for large $W$ the log ratio lies between
+$C_4\eta' t/m$ and $C_5\eta't/m$ with positive constants
+independent of $\eta'\le1/4$, since $t/m\gg\log t$ with ratio
+tending to infinity.
+
+Put $j=(n-1)(n+2)/2$. For a small fixed $\gamma>0$ the set
+$E(g)=\|g\|_F^2-n\le2\gamma/m$ has Haar volume
+$O((\gamma/m)^{j/2})$. Indeed write $g=k'\exp S$ with
+$k'\in\SO(n)$ and $S$ traceless symmetric, a space of dimension
+$j$. Near zero, $E\asymp\|S\|^2$ and Haar density is smooth.
+The sublevel sets shrink to the compact rotation group by
+properness and the equality case of the arithmetic-geometric
+mean inequality. Periodize a smooth cutoff of $mE/\gamma$,
+equal to one up to one and zero above two, taking values in
+$[0,1]$. Its Sobolev norm is $O_\gamma(m^C)$ by compact support
+before periodization and bounded overlap. Write $f$ for the result.
+By Lemma~\ref{mix} and $T_dT_m=T_k$ for coprime indices, the
+$U_d$ probability of \emph{any} normalized index $m$ completion
+having a basis with $E\le\gamma/m$ is at most
+\[
+ a_n(m)T_k f(o)\ll C_1\gamma^{j/2}m^{n-1-j/2}+o(1).
+\]
+The exponent is $(n-1)(2-n)/4\le0$. The bound on $c_n(m)$ in
+\eqref{tuning} matters at equality in dimension two. Choose
+$\gamma$ to make this probability less than $1/2$.
+On the complement every basis of every completion has
+$E>\gamma/m$. By the bound for $\sum_\Gamma e^{-E/2}$ in
+Lemma~\ref{archlemma} and \eqref{gaus},
+\[
+ r_{d,m}(H)\ll t^C e^{-\gamma T/(2m)}.
+\]
+Choose $\eta'$ so small that $C_5\eta'<\gamma\inf(T/t)/4$,
+using the uniform positive lower bound coming from $b_c$.
+Then $P(k)\ge q_d$ but $P(k)r_{d,m}(H)\le q_d/2$ on the
+complement. The overlap drops by at least $q_d/4$ at this
+record. By \eqref{supplyq} the gain is $\gg B(W)(\log t)^\delta$.
+
+\subsection{The cube}
+
+Use $I=(WL^{-b},WL^{-a}]$, with $b=2a$ and $a>0$ so small
+that $b(1+l/2)<c_0/2$. Take $\sigma=4at$ in Lemma~\ref{filter}.
+Put $M=W/d$ and take $m$ nearest to
+$\Delta M-(3/2)\sqrt M$. Then $m<e^\sigma$ for large $W$,
+so again $k(d)=dm$ is an injective assignment with $d\parallel k(d)$.
+Now $\Delta-x\asymp M^{-1/2}$, so all are admissible and
+\[
+ P(k(d))\gg d^{-1}M^{-1-l/2}\gg L^{-c_0/2}/d .
+\]
+
+An upper bound for $Z(x)$ near the maximum will show that most
+observed shapes under $Q$ cannot arise from the assignment. Write
+$\Delta_j$ for the maximum absolute determinant in the $j$-cube
+of matrices, so $\Delta_n=\Delta$. We have
+$\Delta_{n-1}<\Delta_n$. Indeed border a maximizing invertible
+matrix $B$ of size $n-1$ with sign vectors $a',b'$ such that
+$(b')^t B^{-1}a'\ne0$, possible since sign vectors span.
+Take the last sign opposite to this scalar and use the determinant
+of the block matrix. Consequently at a maximizing $n$ by $n$
+matrix each row has at least two nonzero cofactors. Otherwise
+expanding in that row would give at most $\Delta_{n-1}$.
+By compactness, near the maximum at least $2n$ cofactors are
+bounded away from zero. Varying the corresponding entries
+separately forces each within $O(\Delta-x)$ of an endpoint.
+Solving for one entry in the coarea integral leaves $2n-1$
+restricted coordinates, with only boundedly many choices of
+coordinates and signs. Hence
+\[
+ Z(x)\ll(\Delta-x)^{2n-1}.
+\]
+The support of the observed true marks consists of those $H$
+having some index $m$ sublattice with a basis in the required
+cube. Its $U_d$ mass is at most the mean number of such bases,
+which equals
+\[
+ a_n(m)T_dT_m(Z(x)f_x)(o)
+ =a_n(m)Z(x)T_{k(d)}f_x(o)
+ \ll M^{n-1+o(1)}M^{-(2n-1)/2}=o(1).
+\]
+Here we count positive bases, and use $T_dT_m=T_{dm}$ by
+coprimality. Thus with deterministic questions the gain is
+$\gg B(W)t^\delta$. This proves Theorem~\ref{real}.
+
+\section{Conditional information}\label{entropy}
+Here we prove Theorem~\ref{info}. For the Gaussian, simply using
+the total variation bound in Theorem~\ref{real} would lose the
+factor $(\log t)^\delta$.
+
+\subsection{Binary experiments}
+Write $P^s,Q^s$ for the conditional laws on record $s$, and put
+$p=\pi_0 p_s$, $q=(1-\pi_0)q_s$ throughout this section.
+Let $H_2$ be binary entropy and $D(\cdot\|\cdot)$ relative
+entropy. The contribution of a record is
+\begin{equation}\label{is}
+ I_s=pD(P^s\|M_s)+qD(Q^s\|M_s),\qquad
+ M_s=(pP^s+qQ^s)/(p+q)
+\end{equation}
+when both masses are positive, and zero otherwise.
+
+Split the two laws into their common mass $1-h_s$ and the
+remainders of mass $h_s$. Revealing the indicator of the latter
+can only increase information, and the indicator has the same
+law under both hypotheses, conditionally on $s$. Thus
+$I_s\le(p+q)h_s H_2(p/(p+q))$. By symmetry and concavity,
+for any subset $\mathcal A$ of records,
+\begin{equation}\label{bin}
+ \sum_{s\in\mathcal A}I_s
+ \le H_2\left(\sum_{s\in\mathcal A}\min(p,q) h_s\right).
+\end{equation}
+Indeed first move the factor $h_s$ inside the entropy at the
+smaller argument, then use Jensen with zeros for the other
+records. The argument on the right is bounded by the sum of
+$e_s$ over the subset. By \eqref{path}, \eqref{wider} and the
+small-product estimates, this gives the shell and cube upper
+bounds. A truncation changing the joint law by total variation
+$\eta$ changes each of $H(\Theta\mid S)$ and $H(\Theta\mid F)$
+by at most $H_2(\eta)+\eta\log2$. Indeed split into the common
+and residual parts and condition additionally on the part
+indicator, which costs at most $H_2(\eta)$. Thus truncation as
+in Section~\ref{arch} is harmless.
+
+For the Gaussian we also use the inequality
+\begin{equation}\label{clip}
+ I_s\le (p+q)e^{-2t}
+ +q\,\E_{Q^s}\min\{2t,\log^+(1/R_s)\},\qquad
+ R_s=\frac{dP^s}{dQ^s}.
+\end{equation}
+Replacing $M_s$ in \eqref{is} by another common reference $N$
+adds $(p+q)D(M_s\|N)$. Use
+$N=(P^s+e^{-2t}Q^s)/(1+e^{-2t})$ and bound each log ratio.
+Absolute continuity on the contributing records follows from
+\eqref{leaf}.
+
+\subsection{The Gaussian upper bound}
+Use the same truncated law with $U=(C_3t)^{n/2}$ and set
+$D_0=WU$. On $d<W/U^A$ the sum of $e_s$ was $O(B(W))$,
+so \eqref{bin} suffices. For $W/U^A\le d\le D_0$ set
+$N=D_0/d$. Then $1\le m\le N\le t^{O(1)}$ and
+\[
+ x=mU/N\ge t^{-C},\qquad T=\pi x^{2/n}\asymp t(m/N)^{2/n}.
+\]
+Uniformly on this range
+\[
+ \sup f_x\ll t^C,\qquad
+ f_x(g\Gamma)\gg t^{-C}\exp(-T E(g)).
+\]
+For the lower bound use a single term and
+$Z(x)\ll t^C e^{-nT}$ by the proof of Lemma~\ref{archlemma}.
+Also $a_n(m)\ll t^C$ and $T_k f_x(o)\asymp1$.
+
+We claim that if $\lambda(\xi_H)\ge N^{-\eta}$, for sufficiently
+small fixed $\eta>0$, then for \emph{every} possible $m$ there is
+a normalized index $m$ sublattice of $\xi_H$ with a positive
+basis $g$ satisfying
+\begin{equation}\label{close}
+ T E(g)\ll tN^{-c}
+\end{equation}
+for some fixed $c>0$. First fix $0<\theta<1/(2n)$.
+For $m<N^\theta$ use a basis of $\xi_H$ of norm
+$\ll N^{\eta(n-1)}$, multiply its first column by $m$ and
+normalize by $m^{-1/n}$. This costs
+$\ll t N^{-2/n+2\theta+2\eta(n-1)}$.
+
+For $m\ge N^\theta$, use a smooth bump supported at $o$ in a
+coordinate ball of radius $c_1m^{-\rho}$ with integral
+$\gg m^{-l\rho}$ and Sobolev norm $\ll m^{C\rho}$, by rescaling
+a fixed bump. Lemma~\ref{mix} gives error
+$O(m^{-c_2+C\rho+C\eta/\theta})$. Choose $0<\rho<1/n$ small
+and then $\eta$ sufficiently small. For large $m$ the mean over
+sublattices is positive. The resulting basis has
+$E(g)\ll m^{-2\rho}$ since the first derivative vanishes at
+the identity. Thus $TE(g)\ll t N^{-2\rho}$. Bounded $m$ here
+also bounds $N$, so the preceding basis construction applies.
+This proves \eqref{close}.
+
+The lower bound from this one basis passes through the conditional
+average $r_s$ in \eqref{leaf}, whereas the normalization from
+$r_s$ to $R_s$ divides by at most $O(t^C)$. It follows that
+for $0<s'<n-1$ and sufficiently small $\alpha>0$,
+\begin{equation}\label{clipbound}
+ \min\{2t,\log^+(1/R_s(H))\}
+ \ll \log t + t(d/D_0)^\alpha(1+\lambda(\xi_H)^{-s'}).
+\end{equation}
+Indeed take $\alpha\le c$ on the good set, and
+$\alpha\le\eta s'$ to use the cap on its complement.
+The first term costs
+$O(B(W)(\log t)^{1+\delta})$ by \eqref{fordhit}.
+The second costs $O(tB(W))$ by the argument of
+\eqref{path} with stopping threshold $D_0$, followed by dyadic
+summation of \eqref{fordhit} at this scale. Both are evaluated
+under actual $Q$ paths by \eqref{clip}, since
+$q Q^s=(1-\pi_0)Q_F$ on $s$. This proves the claimed upper bound.
+
+\subsection{Lower bounds}
+In the shell and cube use the deterministic assignments of
+Sections~\ref{supply} and \ref{match} as stated. At each
+positive output the weighted ratio $q/p\ll e^{-c t}$, and there
+is an event of $Q^s$ probability bounded below and $P^s$
+probability zero. For the Gaussian use instead
+$I=(aWt^{n/2},2aWt^{n/2}]$ with $a$ so small that
+$n\pi(2a)^{2/n}<c_0/2$. Again use $k(d)=d$ with fixed $\sigma\ge100$.
+By \eqref{pkreal} and \eqref{gaus} the ratio $q/p\ll e^{-ct}$.
+Off a sufficiently small fixed neighborhood of the rotations
+all representing bases have $E$ bounded below by a positive constant.
+The same exponential estimate and Lemma~\ref{mix} then give $P^s$ probability $O(e^{-c't})$ and $Q^s$ probability
+bounded below.
+
+In all three cases the event in question, say $E_s$, satisfies
+$M_s(E_s)\ll e^{-c''t}$. Projecting relative entropy to the
+indicator gives
+\[
+ D(Q^s\|M_s)\ge Q^s(E_s)\log(1/M_s(E_s))-\log2\gg t.
+\]
+Use the $Q^s$ terms of \eqref{is} and sum by \eqref{supplyq}.
+The finite-prime approximation in Section~\ref{supply} costs
+$O(t^2/L)$ by the conditional entropy continuity estimate.
+This proves Theorem~\ref{info}.
+
+\section{The same predetermined list for all lower bounds}
+
+We prove Theorem~\ref{lists}. Given $V$ the tuple of marks on
+a predetermined list has distribution $U_d$ under $Q$. For
+$D=W^{1+o(1)}$, $\alpha>0$ and $0<s'<n$,
+\begin{align*}
+ \E_Q\big[\ind_{d\le D}(d/D)^\alpha
+          (1+\lambda(\xi_H)^{-s'})\big]&\ll1/L,\\
+ Q(D<d\le D e^\eta)&\ll (1+\eta)/L\quad(0\le\eta\ll t).
+\end{align*}
+These follow by \eqref{cusp} and summation of \eqref{fixed},
+using the trivial probability bound below $\sqrt D$.
+
+For the shell, use the upper bound proved after \eqref{fixed}
+and \eqref{bin}. In the cube take $U=L^2$ to make the truncation
+cost negligible even for these rates. In the Gaussian take
+$U=(C_3t)^{n/2}$ with discarded mass $O(L^{-2})$.
+For $d<W/U^A$ the bound after \eqref{archmix}, interpolated
+as in \eqref{path}, costs $O(U^{C-A\alpha}/L)$ by the first
+estimate above, at most $O(1/L)$ for large $A$.
+The remaining range costs $O((\log U)/L)$ by the second.
+This proves the reconstruction bounds, and \eqref{bin} gives
+the stated cube information bound. In the Gaussian case the
+$\log t$ term in \eqref{clipbound} costs $O((\log t)^2/L)$
+and the other term costs $O(t/L)$ by the first estimate with
+$D=WU$. This gives the last upper bound.
+
+For the lower bounds always use the list $(L,W^2]$. Its observed
+product $d$ has, at $d\le W^2$ without prime factors up to $L$,
+mass under $Q$ given by
+\[
+ C_L c_n(d)/d,\qquad
+ C_L=\prod_{L<p\le W^2}Q(v_p=0)\asymp t/L.
+\]
+We use selected $d$ in the intervals of our earlier constructions
+and assign $k=dm$, $m\le L$. There is one extra bit. It is
+one if $d$ is selected and the product of prime powers up to
+$L$ either equals the assigned $m$ or exceeds $L$. This is a
+function of valuations only. The latter alternative has probability
+bounded below under $Q$, independently of the list, by requiring
+at least two hits on $(L^{0.6},L]$. For example, split this
+interval at $L^{0.8}$ and apply Mertens' theorem in both halves.
+Thus the $Q$ mass $q_d$ of $(d,1)$ satisfies
+\[
+ q_d\asymp C_L c_n(d)/d,\qquad
+ \log(d q_d)=-t+O(\log t).
+\]
+Under $P$ this record requires $k=dm$ except possibly when
+$k\ge dL$ or when a prime exceeding $W^2$ divides $k$. The
+exception is impossible for large $W$ in the shell and cube and
+negligible in the Gaussian, since all selected $d$ exceed
+$W L^{-1/2}$ and the Gaussian probability of $k\ge W\sqrt L$
+is $O_A(L^{-A})$ for every $A$. One may reset the bit on
+exceptional $P$ samples for analysis, by the TV and entropy
+continuity bounds.
+
+In any interval of length $H\ge W^{0.7}$ in $[W^{0.8},W^{1.2}]$
+the number of integers with no prime factor up to $L$ is
+\[
+ H\prod_{p\le L}(1-1/p)+O(2^{\#\{p\le L\}})\asymp H/t
+\]
+by inclusion-exclusion and the prime number theorem.
+Consequently a logarithmic width $\eta\gg1$ in the ranges
+below gives total $q_d$ at least a constant times $\eta/L$,
+by subdividing into intervals of bounded logarithmic width.
+
+For shell sampling take all such $d$ in $(uW,vW]$ and $m=1$.
+For the cube use $(WL^{-2a},WL^{-a}]$ and the nearest-integer choice
+as in Section~\ref{match} for that model. For Gaussian information
+use the interval and $m=1$ from the end of Section~\ref{entropy}.
+In all three cases $q_d/P(k)\ll e^{-ct}$ and the same events
+separate the conditional laws. This proves the information lower
+bounds and the shell and cube TV lower bounds.
+
+Finally take the Gaussian testing interval in Section~\ref{match}
+and $u=W(t/(n\pi))^{n/2}/d$, $m=\lfloor u\rfloor$. Impose
+\eqref{tuning}. The intervals for $d$ have relative width
+$\asymp\eta'/m$ and length above $W^{0.7}$. By the count just
+proved, each contributes $\gg\eta'/(mL)$ to the sum of $q_d$.
+The same dyadic summation over $m$ gives a total
+$\gg(\log t)/L$. Here
+$\log(P(k)/q_d)=t(1-(m/u)^{2/n})+O(\log t)$.
+The argument using the neighborhood of $\SO(n)$ applies
+unchanged, proving the last lower bound.
+
+\section{How much do the embeddings add to the valuations alone?}
+\label{nobit}
+
+This section proves Theorem~\ref{only}. We now use that the
+unobserved cofactor is constrained only by a \emph{fixed}
+set of primes. This is stronger than knowing just the product
+of the marked indices on a particular path.
+
+\subsection{Likelihood at a given product}
+For a finite set $\mathcal P$ let $\mathcal M$ denote all
+positive integers with no prime in $\mathcal P$, including one.
+Write $C_{\mathcal P}=\prod_{p\in\mathcal P}Q(v_p=0)$.
+The reduced record is equivalent to
+$d=\prod_{p\in\mathcal P}p^{v_p}$ and has $Q$ mass
+$q_d=C_{\mathcal P} c_n(d)/d$. In the real models put
+$M=W/d$ and define
+\[
+ \Psi_x(g\Gamma)=x^{n-1}\sum_{\gamma\in\Gamma}\beta_x(g\gamma),
+ \qquad z(x)=\nu\Psi_x=x^{n-1}Z(x).
+\]
+There is no division by $Z(x)$, so this also makes sense at
+the extreme determinant of the cube. Writing $N_Y$ for the
+total unnormalized positive determinant weight,
+$N_Y\asymp W^n$, we have
+\begin{equation}\label{simplelike}
+ \frac{P(d,H)}{q_d U_d(H)}
+ =\frac{W^n}{N_Y C_{\mathcal P} M}
+ \sum_{m\in\mathcal M} c_n(m)\,(T_m\Psi_{m/M})(\xi_H)
+ =:\mathcal R_d(H).
+\end{equation}
+Indeed sum the basis counts over $m$ using $d\parallel dm$.
+Let $\bar{\mathcal R}_d$ denote the $U_d$ mean. The gain at $d$
+divided by $q_d$ is
+\begin{equation}\label{dgain}
+ \min(1,\bar{\mathcal R}_d)-\int\min(1,\mathcal R_d)\,dU_d.
+\end{equation}
+The conditional TV distance $h_d$ is bounded by the relative
+mean absolute error in replacing the sum in \eqref{simplelike}
+by any positive constant $B$, with denominator $B$. Indeed
+apply the positive-part argument of \eqref{cost} to the sum
+divided by $B$. If the sum vanishes identically we use $h_d=0$.
+
+\subsection{Short intervals for the product}
+For $W^{1/2}\le D\le W^2$ and $0<v\le1$,
+\begin{equation}\label{short}
+ Q(D<d\le De^v)\ll (v+L^{-1/2})/L.
+\end{equation}
+As in \eqref{fixed} expand $\log d$ over the prime powers.
+Those at most $e^{\sqrt L}$ cost $O(\sqrt L/L)$ before
+division by $\log D$, since the remaining interval has
+probability $O(1/L)$ by \eqref{fixed} (the new lower endpoint exceeds $W^{1/3}$)
+and
+$\sum_{p^j\le e^{\sqrt L}}j\log p/p^j\ll\sqrt L$.
+For larger powers the inner sum at any fixed remaining product
+is $O(v+L^{-1/2})$. For primes this follows from partial
+summation with the classical prime number theorem remainder
+starting at $e^{\sqrt L}$. For powers with $j\ge2$ use
+$\sum_{p,j\ge2}j\log p/p^{3j/4}<\infty$.
+This proves \eqref{short}. The case of a closed left endpoint
+follows by enlargement.
+
+\subsection{The cube and concentration near the last possible cofactor}
+For the cube the contribution
+of $M>L^{A_0}$ need only be bounded with $\min(p_d,q_d)$ in
+place of $q_d$. For that range we use the small-product estimate
+of Section~10 with sufficiently large fixed $A_0$ and $U=L^2$.
+More precisely, it suffices to show
+\begin{equation}\label{cubecost}
+ \sum_{M\le L^{A_0}}q_d h_d\ll 1/L
+\end{equation}
+in the original law. For $M>L^{A_0}$ the same sum with
+$\min(p_d,q_d)$ is $O(1/L)$ by the preceding estimate for the
+truncated law and the triangle inequality for reconstruction on
+this subset. The sum of the smaller masses times conditional TV
+is the minimum of the \emph{sum} of the two reconstruction errors,
+by choosing the larger mass on each record. It changes by at most
+twice the discarded probability. These conclusions and \eqref{bin}
+give both required upper bounds.
+
+There is no contribution for $M<1/\Delta$, and $M$ in a fixed
+compact subinterval of $(0,\infty)$ costs $O(1/L)$ by \eqref{fixed}.
+Consider $R\le M<2R$ for large dyadic $R\le L^{A_0}$ and set
+$w=R^{-\kappa}$, where $\kappa>0$ is small enough in terms of
+Lemma~\ref{archlemma}. Call a term interior when $m/M\le\Delta-w$.
+Its mean absolute error in replacing $T_m\Psi_{m/M}$ by $z(m/M)$
+under $U_d$ is at most
+\[
+ C R^{-c} z(m/M)
+\]
+for some $c>0$, by \eqref{archmix} with $U=1/w$ and
+\eqref{cusp}. For the remaining nonzero terms, where
+$\Delta-w<m/M\le\Delta$, the $U_d$ mean is $O(w^{2n-1})$.
+Indeed $\Psi_x\le C\Psi_{\Delta-2w}$ there by the cube inclusion,
+and apply the same estimate at $\Delta-2w$ with $m/(\Delta-2w)
+\asymp R$ and the upper bound for $Z$ in Section~\ref{match}.
+
+Put $s_0=w^{(2n-1)/(2l)}$, which is much larger than $w$.
+Define the nondecreasing function
+\[
+ A(z)=\sum_{m\in\mathcal M,\ m\le z} c_n(m).
+\]
+For $z\ge1$ it lies between one and $O(z)$.
+The sum of the interior comparison terms with weights $c_n(m)$
+is at least $c s_0^l A((\Delta-s_0)M)$ by the lower bound for
+$Z$ and the bound near zero. Using that sum as $B$ gives
+\[
+ h_d\ll R^{-c}+w^{(2n-1)/2}
+       \frac{A(\Delta M)}{A((\Delta-s_0)M)}.
+\]
+Use this inequality when the ratio is at most two.
+The exceptional $M$ are contained in $O(\log R)$ intervals
+of logarithmic width $O(s_0)$. Indeed whenever the ratio exceeds
+two, $A$ crosses a power of two between the two arguments.
+Each first crossing fixes $M$ to such an interval. This argument
+allows arbitrary gaps in the set of possible cofactors.
+
+By \eqref{fixed} and \eqref{short}, the contribution per dyadic
+$R$ is therefore
+\[
+ \ll L^{-1}\left(R^{-c'}+(\log R)(s_0+L^{-1/2})\right)
+\]
+with some $c'>0$. This is summable to $O(1/L)$ up to $L^{A_0}$.
+It proves \eqref{cubecost}.
+
+\subsection{Gaussian testing and reconstruction}
+
+When $M$ is sufficiently large, $h_d\ll M^{-c}$ for some $c>0$.
+In \eqref{simplelike} restrict first to $x=m/M\le M^\kappa$
+for sufficiently small $\kappa>0$. Lemma~\ref{archlemma} and
+\eqref{cusp} again give a relative mean error $O(M^{-c})$ in
+the replacement by $z(x)$. The comparison sum is bounded below
+by a constant from $m=1$. The remaining sum is negligible even
+in supremum norm, using
+$\|\Psi_x\|_\infty\ll x^{n-1}e^{-n\pi x^{2/n}}$ for $x\ge1$
+and $\sum_{m\le X}c_n(m)\ll X$. Thus \eqref{fixed} gives
+$O(1/L)$ for the gain from $d\le W$, with $d\le\sqrt W$
+negligible.
+
+For $d>W$ put $T=\pi(d/W)^{2/n}$ and
+$B_0=1+\log(1/C_{\mathcal P})$. Retaining $m=1$ below and
+summing the exponential bound above gives
+\[
+ c e^{B_0-1}(d/W)^n e^{-C T(1+\lambda(\xi_H)^{-2(n-1)})}
+ \le\mathcal R_d(H)\le
+ C e^{B_0}(d/W)^n e^{-nT}.
+\]
+The lower bound uses one reduced basis. For $T\le c_1 B_0$,
+with small enough $c_1$, the likelihood is at least one unless
+$\lambda(\xi_H)< C_2(T/B_0)^{1/(2(n-1))}$. Therefore
+\eqref{dgain} is $O((T/B_0)^{c_2})$ by \eqref{cusp}.
+For $T\ge C_3 B_0$ with large $C_3$ it is $O(e^{-c_3 T})$ by
+the upper bound. Between these two thresholds use one.
+Summing \eqref{fixed} on dyadic blocks of $d$ gives $O(1/L)$
+uniformly, even for arbitrarily large $B_0$.
+For reconstruction and information the upper bounds already
+follow from Theorem~\ref{lists}.
+
+\subsection{Ordinary deficiency}
+For clarity we prove the extra comparison needed to allow the
+kernel to change the reduced record. In the shell and cube the
+bounds follow from $G_\pi/2$ below and $D_\pi$ above.
+For the Gaussian we can bound \emph{all} weighted
+overlap losses by $O(1/L)$. For weights $0<a,b\le1$ compare
+$aP,bQ$ in place of $P,Q$. The loss at $d$ is at most $b q_d h_d$
+by the triangle inequality for the conditional laws, so $d\le W$
+is unchanged. For $d>W$ multiply \eqref{dgain} by $b$ and
+replace the likelihood by $(a/b)\mathcal R_d$. The same proof
+applies with $B_0=\max(1,1+\log(a/(bC_{\mathcal P})))$.
+If the maximum forces $B_0=1$, the small-$T$ range is empty,
+and only the upper bound on the likelihood is needed.
+Zero weights are trivial.
+
+Here is the binary randomization argument, including a comparison
+with the other two losses. For any pair of binary experiments
+related by deleting part of the record, write $\mathcal A(a,b)$
+for the overlap lost on passing from reduced to full records with
+masses $aP,bQ$. The ordinary deficiency $D_*$ satisfies
+\[
+ D_*=\max_{a+b=1,\ a,b\ge0}\mathcal A(a,b).
+\]
+This is the binary testing form of comparison by randomization
+\cite{Torg}. The lower bound follows by simulating an optimal
+binary test. For the reverse bound, on finite spaces the
+minimum over unrestricted kernels of the larger TV error is at
+most the supremum of the differences of optimal expected rewards,
+full minus reduced, over priors and decision problems with rewards
+in $[0,1]$. Indeed write the maximum error as a supremum of the
+prior-weighted expectations of tests in $[0,1]$ on the two full
+output laws minus those on their simulations. The prior times
+the pair of tests ranges over a compact convex polytope.
+Interchange minimum and maximum by finite minimax. Optimizing
+the simulation gives the optimal reduced reward with full outputs
+as actions, whereas the identity on the full experiment has
+reward at most the optimal full reward.
+
+At posterior $z$ of the first hypothesis the optimal reward
+function is a convex piecewise linear maximum of affine functions
+of slopes in $[-1,1]$. Subtracting an affine function, it is
+a nonnegative combination of $(z-u)_+$, $0\le u\le1$, with
+coefficients summing to at most two. The affine part cancels in
+expectation. For prior $v$, the reward difference for one such
+function is the overlap loss with weights $v(1-u)$ and $(1-v)u$,
+by writing the positive part as its first term minus the minimum.
+At a switch of active line with slope jump $c_u$, the reward
+at posterior one increases by $c_u(1-u)$ and the reward at zero
+decreases by $c_u u$. Both sums telescope to at most one.
+Hence $\sum c_u(v(1-u)+(1-v)u)\le1$. Homogeneity proves the
+upper bound. For countable records retain a finite set of
+full outputs with arbitrarily small omitted mass under both laws,
+and send each omitted output to a common new symbol, also on the
+reduced side for this modified experiment. The modified full and
+reduced laws differ from the originals by at most the omitted
+masses, so all overlap losses and the unrestricted deficiency
+change by at most a constant times those masses, by contraction.
+This proves the upper bound. The lower bound $G_\pi/2$ still
+holds by contraction.
+
+For perspective let $Z_F,Z_S$ be the two posteriors at prior $v$.
+The same positive-part identity gives
+\[
+ I(\Theta;F\mid S)=\int_0^1
+ \frac{\mathcal A(v(1-u),(1-v)u)}{u(1-u)}\,du
+ \le H_2(D_*),\qquad D_\pi\le\sqrt{D_*}.
+\]
+Indeed $Z_S=\E(Z_F\mid S)$. Apply Taylor's formula with integral
+remainder to $-H_2$, whose second derivative is $1/(u(1-u))$.
+Equivalently, relative to a tangent at $1/2$, represent this
+convex function by positive parts above $1/2$ and negative parts
+below $1/2$, and integrate their nonnegative Jensen gaps.
+Use $\mathcal A(a,b)\le D_*(a+b)$ on $[D_*,1-D_*]$ and
+$\mathcal A(a,b)\le\min(a,b)$ on the two tails. Their bounds
+sum to $D_*\log((1-D_*)/D_*)-\log(1-D_*)$.
+Here $D_*\le1/2$ and the zero case follows by continuity.
+Likewise
+\[
+ \E|Z_F-Z_S|^2=2\int_0^1\mathcal A(v(1-u),(1-v)u)\,du\le D_* .
+\]
+On each record $s$ its contribution to $\E|Z_F-Z_S|$ is
+$2pq h_s/(p+q)$ for $p=v p_s$, $q=(1-v)q_s$, hence at least
+$\min(p,q)h_s$. Apply Cauchy--Schwarz and the exact formula
+in Section~\ref{tree}.
+
+A diverging ratio between the two reconstruction costs is possible
+already in finite experiments. At equal priors let $Z_S$ be uniform
+on $N$ equally spaced midpoints in $[1/4,3/4]$. Split each point
+equally to its two neighbors at distance $h=1/(8N)$ to obtain
+$Z_F$, and conditionally draw the hypothesis with probability
+$Z_F$. Then $D_\pi\asymp h$ by the conditional distances on each
+record. At most one split straddles a given threshold $u$,
+so the largest positive-part expectation gap is $h/(2N)$.
+Taking $v=1/2$ in the identity for the gap gives $D_*=h/N$.
+The arithmetic assertion concerns the rates realized in the
+specific matrix experiments.
+
+\subsection{One list giving all the lower bounds}
+
+Report every prime up to $W^2$. Then $C_{\mathcal P}\asymp1/L$.
+On $k\le W^2$ the reported product is exactly $k$. The Gaussian
+exceptional tail is smaller than every power of $W^{-1}$ and
+may be dropped by continuity. In each fixed-factor interval
+$(D,2D]$ used below, the $Q$ mass is $\asymp1/L$ by \eqref{cn};
+the lower bound follows even from $c_n(d)\ge1$.
+For shell sampling take $(uW,vW]$, where the lower mass
+condition and $c_n(d)\ll t^C$ give $q_d/P(k=d)\ll e^{-ct}$.
+For the cube use any compact interval of positive length for
+$d/W$ inside $(0,\Delta)$. The same ratio bound follows from
+\eqref{pkreal}. In both cases the true marks lie in a fixed
+compact subset of $\cX$, so the earlier overlap and information
+arguments apply.
+
+For the Gaussian take $D=a Wt^{n/2}$ with $a$ as at the end of
+Section~\ref{entropy}. The same argument as there proves the
+information bound below. To obtain testing gain, choose an open
+set of positive Haar measure on which \emph{every} basis has
+$E(g)>C$ for a sufficiently large fixed $C$. Such a set exists
+since lattices having a basis of bounded norm form a compact
+set and $\cX$ is noncompact. Its $U_d$ mass is bounded below
+for large $d$ by Lemma~\ref{mix}. On this set the conditional
+density is $\ll t^{C'}e^{-CT/2}$ by the periodization bound.
+As $P(k=d)/q_d\le e^{O(t)}$ and $T\asymp t$, the likelihood
+is less than $1/2$ for large enough $C$. But $P(k=d)>q_d$.
+This yields gain $\gg1/L$.
+
+Finally on $Wt^{n/8}<d\le Wt^{n/4}$ the Gaussian law has
+$P(k=d)\gg q_d$ by \eqref{pkreal}, and $h_d\gg1$ from
+concentration near rotations. Summing $q_d$ over these
+$\gg\log t$ dyadic intervals gives $\gg(\log t)/L$.
+By the exact cost formula of Section~\ref{tree} at $z=1/2$,
+at least half the sum of the $e_s$ is necessary. This proves
+the last lower bound and completes Theorem~\ref{only}.
+
+\section{A Gaussian constant from the shortest basis}\label{constant}
+
+In the Gaussian experiment with just the primes up to $W^2$,
+we can identify the leading constants. Define
+\[
+ b(\xi)=\min_{g\Gamma=\xi}\|g\|_F^2,\qquad
+ A_n=\frac{ne^{-\gamma_{\rm E}}}{4}
+        \int_{\cX}\log\frac{b(\xi)}n\,d\nu(\xi),\qquad
+ c_*=\frac{e^{-\gamma_{\rm E}}}{2},
+\]
+where $\gamma_{\rm E}$ is Euler's constant. The minimum uses
+all positive bases and is continuous by local finiteness.
+It is at least $n$, with equality only on the image of the
+rotations. By reduction $b(\xi)\ll1+\lambda(\xi)^{-2(n-1)}$.
+The bound $\nu(\lambda<z)\ll z^n$ follows from \eqref{cusp}
+and weak convergence of $U_d$ to $\nu$ by Lemma~\ref{mix}.
+In particular $0<A_n<\infty$.
+
+\begin{theorem}\label{constants}
+For this list and Gaussian sampling,
+\[
+ G_\pi\sim\frac{A_n}{L},\qquad
+ I(\Theta;F\mid S)\sim(1-\pi_0)\frac{t A_n}{L},\qquad
+ D_\pi\sim \frac{n c_*}{2}\frac{\log t}{L}
+\]
+for fixed $0<\pi_0<1$. Moreover the ordinary deficiency satisfies
+\[
+ L D_*\longrightarrow \sup_{0<s<\infty}\mathcal J(s),\qquad
+ \mathcal J(s)=c_*\int_0^\infty
+ \left(\min(1,s\,\nu F_x)-\nu\min(1,s F_x)\right)\frac{dx}{x},
+\]
+where $F_x(g\Gamma)=x^n\sum_{\gamma\in\Gamma}
+\exp(-\pi x^{2/n}\|g\gamma\|_F^2)$.
+The function $\mathcal J$ tends to $A_n$ at infinity.
+\end{theorem}
+
+\begin{proof}
+Put $C_n=\prod_{j=2}^n\zeta(j)$. By \eqref{cn},
+$\sum_{d\le X}c_n(d)\sim C_nX$ by dominated convergence in
+the convolution with one. Mertens' theorem gives
+$C_{\mathcal P}\sim c_*/(C_n L)$.
+We may discard $k>W^2$ under $P$ at a cost smaller than every
+power of $W^{-1}$, as earlier. For $d\le W^2$ the likelihood
+in \eqref{simplelike} is now exactly $B_Y F_{d/W}$, with
+$B_Y=W^n/(N_Y C_{\mathcal P})\asymp L$ using the truncated
+normalizer. For $d>W^2$ there is no overlap.
+For $R=W^{1+o(1)}$ we have local weak convergence
+\begin{equation}\label{localweak}
+ L\sum_{d\le W^2} q_d\,\delta_{d/R}\otimes U_d
+   \ \longrightarrow\ c_*\,\frac{dy}{y}\otimes\nu .
+\end{equation}
+This holds on compact positive $y$ intervals, viewing $U_d$
+as a measure on shapes. It follows by partial summation for the
+first factor and the convergence of $U_d$ for the second.
+Tightness on each such interval follows also from \eqref{cusp}
+and the basis bound.
+
+Write $J_Y(s)$ for $L$ times the sum over $d\le W^2$ of
+$q_d$ times the expression in \eqref{dgain} with likelihood
+$s F_{d/W}$. The following three limits hold along arbitrary
+sequences of positive $s$.
+\[
+ \begin{array}{ll}
+ J_Y(s)\to\mathcal J(s_0) & s\to s_0\in(0,\infty),\\
+ J_Y(s)\to0 & s\to0,\\
+ J_Y(s)\to A_n & s\to\infty,\quad \log s=O(t).
+ \end{array}
+\]
+For the first two limits use \eqref{localweak} with $R=W$.
+On compact positive $x$ intervals $F_x$ is bounded, continuous
+and varies uniformly continuously with $x$ in supremum norm by
+\eqref{bases} applied also to the differentiated Gaussian.
+For small $x$ the overlap difference is at most the conditional
+TV distance $O(x^c)$ as in Section~\ref{nobit}, using just
+$m=1$. The upper tail for bounded $s$ decays exponentially in
+$x^{2/n}$ times a polynomial. Summing by \eqref{fixed} proves
+uniform integrability at both ends. In fact $J_Y(s)\ll s$ for
+all $s$ by summing $q_d s B_Y^{-1}\bar{\mathcal R}_d$.
+
+For the third limit, the part $x\le1$ vanishes by the same
+small-$x$ bound and positivity on compact sets. For $x>1$ take
+$R=W(\log s)^{n/2}$ and $y=d/R$. On compact positive
+$y$ intervals,
+\[
+ \frac{\log(s F_x(\xi))}{\log s}\to 1-\pi y^{2/n}b(\xi)
+\]
+locally uniformly in shape. Indeed retain a minimizing basis
+below, and bound the sum above using
+$\sum_\gamma e^{-\|g\gamma\|_F^2}\ll1$, extracting the
+remaining exponential at the minimum. The corresponding rate
+for $s\int F_x\,dU_d$ is $1-n\pi y^{2/n}$ by the same upper
+bound and the positive limiting mass of each fixed neighborhood
+of $o$. The sets of equality have product measure zero by
+integration in $y$. For $y$ small with $x>1$, the single-basis
+lower estimate from Section~\ref{nobit} bounds the overlap
+difference by $O(y^c)$ using \eqref{cusp}. For $y$ large the
+upper bound is $O(\exp(-c y^{2/n}))$. These bounds follow with
+$\log s$ as the transition parameter in place of $B_0$ and
+are summable uniformly by \eqref{fixed}. Consequently
+\eqref{localweak} gives the limit
+\[
+ c_*\int_{\cX}\int_{(\pi b(\xi))^{-n/2}}^{(\pi n)^{-n/2}}
+   \frac{dy}{y}\,d\nu(\xi)=A_n.
+\]
+The same argument with $\nu$ throughout proves
+$\mathcal J(s)\to A_n$. The dyadic bounds of
+Section~\ref{nobit} give $J_Y(s)\ll1$ even for unrestricted
+$s>0$.
+
+For $b'>0$ the weighted loss is
+$L\mathcal A(a',b')=b' J_Y(B_Ya'/b')$ in the truncated model.
+Take $a'=b'=1$ for the testing assertion. For ordinary deficiency
+take $a'+b'=1$. All fixed $s>0$ are realized with $b'\to1$.
+Conversely pass to subsequences. If $b'\to0$ use the uniform
+bound. Otherwise the three limits apply since $B_Y\asymp L$.
+This proves the supremum formula.
+
+For information put $v=\pi_0$. Substitution of
+$s=B_Yv(1-u)/((1-v)u)$ into the entropy integral gives
+\[
+ L I=(1-v)\int_0^\infty J_Y(s)
+     \frac{B_Y v}{B_Yv+(1-v)s}\,\frac{ds}{s}.
+\]
+The part below one is bounded by the linear estimate, and
+the part above $L$ by the uniform estimate. On $[1,L]$ put
+$s=L^z$. For $0<z<1$ the integrand excluding $ds/s$ and
+$1-v$ tends to $A_n$. Dominated convergence proves the assertion.
+
+Finally $\sum_d e_d$ below $W$ costs $O(1/L)$ and above
+$W(Ct)^{n/2}$ costs $o(1/L)$ by the Gaussian tail for large $C$.
+The $Q$ mass of the intervening interval is asymptotic to
+$c_* (n/2)(\log t)/L$ by partial summation. For the reverse
+bound take $Wt^\epsilon<d\le Wt^{n/2-\epsilon}$ with
+$0<\epsilon<n/4$. Here $P_S(d)/q_d\to\infty$ and $h_d\to1$
+uniformly. For the latter, use the exponential concentration
+near rotations and take arbitrarily small neighborhoods of
+this Haar-null set. Thus the exact cost formula of
+Section~\ref{tree} at any fixed $z>0$ below one gives a lower
+bound asymptotic to at least
+$(1-z)c_*(n/2-2\epsilon)(\log t)/L$. Let both $z$ and $\epsilon$
+decrease to zero.
+\end{proof}
+
+\section{An exact example with two primes}
+
+A small finite experiment illustrates the definitions. Take the
+uniform law on two by two integer matrices of determinant six
+with entries in $[-3,3]$. Take for comparison the Haar marks at
+two and three conditioned on valuation one at each prime.
+Only these two primes are used. Observe the mark at two. Request
+the mark at three exactly when the mark at two is \emph{not} the
+lattice with even second coordinate. Thus the reduced record
+says whether the observer stopped after the first mark.
+
+There are 152 matrices in the first law. For the second law use
+the twelve equally likely index-six lattices. To enumerate,
+write a column Hermite basis as $(a,0),(b,c)$ with $ac=6$ and
+$0\le b<a$. Test a column $(x,y)$ by $c\mid y$ and
+$a\mid x-b(y/c)$. The marks are the unique containing lattices
+of indices two and three. Direct counting gives
+\[
+\begin{array}{lrrr}
+ \toprule
+ \text{record} & P_S & Q_S & h_s\\
+ \midrule
+ \text{stop} &11/38 &1/3 &0\\
+ \text{continue}&27/38&2/3&71/216\\
+ \bottomrule
+\end{array}
+\]
+The full TV distance is $1/4$ and the reduced distance is
+$5/114$. The gain is $47/228$, whereas the smallest maximum
+error for filling in the answers is $71/628$, by the formula
+in Section~\ref{tree}. The supplementary program verifies the
+enumeration. This conditional example illustrates the distinction
+between the losses and makes no asymptotic assertion.
+\paragraph{Scope.}
+The adaptive lower bounds allow a scalar question to combine
+information from many primes. Requiring that every individual
+valuation inspected be reported is more restrictive. Determining
+the best order with that requirement is a separate problem.
+
+\paragraph{AI assistance.}
+OpenAI models assisted with the arguments, literature review,
+finite checks and manuscript preparation.
+
+\paragraph{Supplement.}
+The \href{https://github.com/Kohze/local-images-information/releases/tag/v1.0.0}
+{versioned archive} contains the source and exact finite checks
+of the lattice and reconstruction identities.
+
+\begin{thebibliography}{10}
+\small\raggedright
+\bibitem{COU} L. Clozel, H. Oh and E. Ullmo.
+\href{https://ullmo.ihes.fr/publications/COU-Invent.pdf}
+{\emph{Hecke operators and equidistribution of Hecke points}}.
+Invent. Math. 144 (2001), 327--351.
+\bibitem{Ford} K. Ford.
+\emph{The distribution of integers with a divisor in a given interval}.
+\href{https://arxiv.org/pdf/math/0401223}{Ann. of Math. 168 (2008), 367--433}.
+\bibitem{FGP} K. Ford, M. R. Gabdullin and K. Pratt.
+\emph{Integers with many divisors in a dyadic interval}.
+\href{https://arxiv.org/abs/2611.15534}{arXiv:2611.15534}.
+\bibitem{GN} A. Gorodnik and A. Nevo.
+\emph{Counting lattice points}.
+\href{https://arxiv.org/abs/0903.1515}{arXiv:0903.1515}.
+\bibitem{Gor} O. Gorodetsky.
+\emph{A Kubilius model for sieve-theoretic sequences}.
+\href{https://arxiv.org/abs/2608.14190}{arXiv:2608.14190}.
+\bibitem{Law} R. Gounder and S. Schmidt.
+\href{https://github.com/Kohze/determinant-multiplication-table/releases/tag/v1.0.0}
+{\emph{The distribution of integer determinants and the multiplication table problem}}.
+Preprint, version 1.0.0, 2026.
+\bibitem{Ten} G. Tenenbaum.
+\href{https://tenenb.perso.math.cnrs.fr/PPP/EK.pdf}
+{\emph{Crible d'\'Eratosth\`ene et mod\`ele de Kubilius}}.
+In Number Theory in Progress II (1999), 1099--1129.
+\bibitem{Torg} E. Torgersen.
+\href{https://www.cambridge.org/core/books/comparison-of-statistical-experiments/405F64D2A2FB3A4E6A1893C1C8A4A60B}
+{\emph{Comparison of Statistical Experiments}}.
+Cambridge University Press, 1991.
+\bibitem{WS} Y. Wang and R. P. Stanley.
+\emph{The Smith normal form distribution of a random integer matrix}.
+\href{https://arxiv.org/abs/1506.00160}{arXiv:1506.00160}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,8 @@
+HNF order and moment 18604 CRT pairs 85173 projection fibers (points) 85173
+10 coarse leaves 175 fine leaves ['ambiguous', 'one side', 'zero true leaf']
+TV gain 262176983/7608426420 each reconstruction TV 3539091443156373726839545177992535327855/98433465242500814907114177800106147207768 rectangle bound 49764113198/96029210601
+determinant 6, box [-3,3] count 152
+full, reduced, gain 1/4 5/114 47/228
+stop probabilities 11/38 1/3
+conditional distances 0 71/216
+minimum maximum reconstruction error 71/628
